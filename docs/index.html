@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script>document.documentElement.classList.add("js")</script>
   <script src="site.js?v=7" defer></script>
   <script type="application/ld+json">
@@ -118,18 +118,18 @@
   },
   {
    "@type": "Question",
-   "name": "Puis-je mettre à jour le firmware de la caméra ?",
+   "name": "Pourquoi l’app Android n’est-elle pas encore sur Google Play ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Non, et ce n’est pas nécessaire : aucune mise à jour n’a été publiée et l’app fonctionne avec le firmware d’origine de la caméra. N’installez pas de firmware d’une autre caméra, vous risqueriez de la rendre inutilisable."
+    "text": "Google impose aux nouveaux comptes développeur un test fermé d’au moins 14 jours avec au moins 12 testeurs avant de publier une app pour tous. Caméra Casque est dans cette phase : rejoignez le groupe de testeurs pour l’installer dès maintenant depuis Google Play, et vous recevrez ensuite les mises à jour comme pour n’importe quelle app."
    }
   },
   {
    "@type": "Question",
-   "name": "Pourquoi passer par TestFlight sur iPhone ?",
+   "name": "Puis-je mettre à jour le firmware de la caméra ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Une app qui pilote un produit dont la marque a disparu ne peut pas être publiée sur l’App Store par un particulier. TestFlight, le service de test d’Apple, permet de la distribuer simplement et de la tenir à jour."
+    "text": "Non, et ce n’est pas nécessaire : aucune mise à jour n’a été publiée et l’app fonctionne avec le firmware d’origine de la caméra. N’installez pas de firmware d’une autre caméra, vous risqueriez de la rendre inutilisable."
    }
   },
   {
@@ -176,14 +176,8 @@
           <h1 id="hero-title">Votre Cambox reprend du service.</h1>
           <p class="lead">Cambox a fermé et son application a quitté l’App Store et Google Play. <strong>Caméra Casque</strong> prend le relais&nbsp;: l’app gratuite pour l’aperçu en direct, l’enregistrement, la galerie et les réglages de votre Cambox V3+ ou V4, sur iPhone et Android. À cheval, à moto, en karting, à vélo ou sur les pistes de ski.</p>
           <div class="cta">
-            <a class="btn btn--accent" data-link="testflight" href="#installer">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
-              Installer sur iPhone
-            </a>
-            <a class="btn btn--glass" href="#android">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
-              Installer sur Android
-            </a>
+            <a class="badge" data-link="appstore" href="#installer"><img src="img/badge-app-store-fr.svg" alt="Télécharger dans l’App Store" width="150" height="50"></a>
+            <a class="badge" href="#android"><img src="img/badge-google-play-fr.png" alt="Disponible sur Google Play" width="168" height="50"></a>
           </div>
           <ul class="facts" aria-label="En bref">
             <li>Gratuite</li><li>Sans compte</li><li>Sans publicité</li><li>Code ouvert</li>
@@ -368,14 +362,12 @@
               <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
               iPhone
             </h3>
-            <p class="card__note">Via TestFlight, l’app d’Apple pour les versions distribuées hors App Store. iOS 16.4 ou plus récent. Compatible Cambox V3+ et V4.</p>
+            <p class="card__note">Sur l’App Store. iOS 16.4 ou plus récent. Compatible Cambox V3+ et V4.</p>
             <ol class="steps">
-              <li>Installez <strong>TestFlight</strong> depuis l’App Store.</li>
-              <li>Ouvrez le lien d’invitation ci-dessous sur votre iPhone.</li>
-              <li>Cliquez sur <strong>Accepter</strong>, puis <strong>Installer</strong>.</li>
+              <li>Ouvrez le lien ci-dessous sur votre iPhone.</li>
+              <li>Touchez <strong>Obtenir</strong>, puis confirmez.</li>
             </ol>
-            <a class="btn btn--accent btn--block" data-link="testflight" href="#installer">Ouvrir l’invitation TestFlight</a>
-            <p class="card__fine">Les mises à jour arrivent automatiquement par TestFlight.</p>
+            <a class="badge" data-link="appstore" href="#installer"><img src="img/badge-app-store-fr.svg" alt="Télécharger dans l’App Store" width="150" height="50"></a>
           </article>
           <article class="card reveal" id="android" aria-labelledby="android-title">
             <h3 id="android-title">
@@ -388,8 +380,7 @@
               <li>Ouvrez l’invitation ci-dessous et cliquez sur <strong>Devenir testeur</strong>.</li>
               <li>Cliquez sur <strong>Télécharger sur Google Play</strong>, puis <strong>Installer</strong>.</li>
             </ol>
-            <a class="btn btn--accent btn--block" data-link="play" href="#installer">Ouvrir l’invitation Google Play</a>
-            <p class="card__fine">Les mises à jour arrivent automatiquement par Google Play.</p>
+            <a class="badge" data-link="play" href="#installer"><img src="img/badge-google-play-fr.png" alt="Disponible sur Google Play" width="168" height="50"></a>
           </article>
         </div>
 
@@ -439,12 +430,12 @@
             <p>Non. Pas de compte, pas de publicité, pas de statistiques. L’app ne communique qu’avec votre caméra, sur son propre réseau WiFi. Elle demande l’accès à Photos uniquement quand vous enregistrez une vidéo.</p>
           </details>
           <details>
-            <summary>Puis-je mettre à jour le firmware de la caméra&nbsp;?</summary>
-            <p>Non, et ce n’est pas nécessaire&nbsp;: aucune mise à jour n’a été publiée et l’app fonctionne avec le firmware d’origine de la caméra. N’installez pas de firmware d’une autre caméra, vous risqueriez de la rendre inutilisable.</p>
+            <summary>Pourquoi l’app Android n’est-elle pas encore sur Google Play&nbsp;?</summary>
+            <p>Google impose aux nouveaux comptes développeur un test fermé d’au moins 14 jours avec au moins 12 testeurs avant de publier une app pour tous. Caméra Casque est dans cette phase&nbsp;: rejoignez le groupe de testeurs pour l’installer dès maintenant depuis Google Play, et vous recevrez ensuite les mises à jour comme pour n’importe quelle app.</p>
           </details>
           <details>
-            <summary>Pourquoi passer par TestFlight sur iPhone&nbsp;?</summary>
-            <p>Une app qui pilote un produit dont la marque a disparu ne peut pas être publiée sur l’App Store par un particulier. TestFlight, le service de test d’Apple, permet de la distribuer simplement et de la tenir à jour.</p>
+            <summary>Puis-je mettre à jour le firmware de la caméra&nbsp;?</summary>
+            <p>Non, et ce n’est pas nécessaire&nbsp;: aucune mise à jour n’a été publiée et l’app fonctionne avec le firmware d’origine de la caméra. N’installez pas de firmware d’une autre caméra, vous risqueriez de la rendre inutilisable.</p>
           </details>
           <details>
             <summary>J’ai trouvé un bug ou il manque une fonction.</summary>
@@ -469,7 +460,7 @@
           <li><a href="confidentialite.html">Confidentialité</a></li>
         </ul>
       </nav>
-      <p class="legal">Caméra Casque est un projet indépendant, non affilié à Cambox Vision et non approuvé par elle. Cambox® est une marque de Cambox Vision, citée uniquement pour indiquer la compatibilité. iPhone, App Store et TestFlight sont des marques d’Apple Inc. Android et Google Play sont des marques de Google LLC. Les images de l’app sont des captures de démonstration. Photos des caméras&nbsp;: © Cambox Vision.</p>
+      <p class="legal">Caméra Casque est un projet indépendant, non affilié à Cambox Vision et non approuvé par elle. Cambox® est une marque de Cambox Vision, citée uniquement pour indiquer la compatibilité. iPhone et App Store sont des marques d’Apple Inc. Android et Google Play sont des marques de Google LLC. Les images de l’app sont des captures de démonstration. Photos des caméras&nbsp;: © Cambox Vision.</p>
     </div>
   </footer>
 </body>

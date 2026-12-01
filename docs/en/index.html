@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
   <script>document.documentElement.classList.add("js")</script>
   <script src="./site.js?v=7" defer></script>
   <script type="application/ld+json">
@@ -118,18 +118,18 @@
   },
   {
    "@type": "Question",
-   "name": "Can I update the camera firmware?",
+   "name": "Why isn’t the Android app on Google Play yet?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No, and you don’t need to: no update was ever released and the app works with the camera’s original firmware. Don’t install firmware from another camera, you could make it unusable."
+    "text": "Google requires new developer accounts to run a closed test for at least 14 days with at least 12 testers before releasing an app to everyone. Caméra Casque is in that phase: join the testers group to install it now from Google Play, and you will then get updates like any other app."
    }
   },
   {
    "@type": "Question",
-   "name": "Why TestFlight on iPhone?",
+   "name": "Can I update the camera firmware?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "An app that controls a product whose brand has disappeared cannot be published on the App Store by an individual. TestFlight, Apple’s testing service, makes it simple to distribute and keep up to date."
+    "text": "No, and you don’t need to: no update was ever released and the app works with the camera’s original firmware. Don’t install firmware from another camera, you could make it unusable."
    }
   },
   {
@@ -176,14 +176,8 @@
           <h1 id="hero-title">Your Cambox is back in action.</h1>
           <p class="lead">Cambox closed and its app left the App Store and Google Play. <strong>Caméra Casque</strong> takes over: the free app for live preview, recording, gallery and settings of your Cambox V3+ or V4, on iPhone and Android. On horseback, on a motorbike, in a kart, on a bike or on the ski slopes.</p>
           <div class="cta">
-            <a class="btn btn--accent" data-link="testflight" href="#installer">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
-              Install on iPhone
-            </a>
-            <a class="btn btn--glass" href="#android">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
-              Install on Android
-            </a>
+            <a class="badge" data-link="appstore" href="#installer"><img src="../img/badge-app-store-en.svg" alt="Download on the App Store" width="150" height="50"></a>
+            <a class="badge" href="#android"><img src="../img/badge-google-play-en.png" alt="Get it on Google Play" width="168" height="50"></a>
           </div>
           <ul class="facts" aria-label="At a glance">
             <li>Free</li><li>No account</li><li>No ads</li><li>Open source</li>
@@ -368,14 +362,12 @@
               <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
               iPhone
             </h3>
-            <p class="card__note">Through TestFlight, Apple’s app for versions distributed outside the App Store. iOS 16.4 or later. Compatible with Cambox V3+ and V4.</p>
+            <p class="card__note">On the App Store. iOS 16.4 or later. Compatible with Cambox V3+ and V4.</p>
             <ol class="steps">
-              <li>Install <strong>TestFlight</strong> from the App Store.</li>
-              <li>Open the invitation link below on your iPhone.</li>
-              <li>Tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
+              <li>Open the link below on your iPhone.</li>
+              <li>Tap <strong>Get</strong>, then confirm.</li>
             </ol>
-            <a class="btn btn--accent btn--block" data-link="testflight" href="#installer">Open the TestFlight invitation</a>
-            <p class="card__fine">Updates arrive automatically through TestFlight.</p>
+            <a class="badge" data-link="appstore" href="#installer"><img src="../img/badge-app-store-en.svg" alt="Download on the App Store" width="150" height="50"></a>
           </article>
           <article class="card reveal" id="android" aria-labelledby="android-title">
             <h3 id="android-title">
@@ -388,8 +380,7 @@
               <li>Open the invitation below and tap <strong>Become a tester</strong>.</li>
               <li>Tap <strong>Download it on Google Play</strong>, then <strong>Install</strong>.</li>
             </ol>
-            <a class="btn btn--accent btn--block" data-link="play" href="#installer">Open the Google Play invitation</a>
-            <p class="card__fine">Updates arrive automatically through Google Play.</p>
+            <a class="badge" data-link="play" href="#installer"><img src="../img/badge-google-play-en.png" alt="Get it on Google Play" width="168" height="50"></a>
           </article>
         </div>
 
@@ -439,12 +430,12 @@
             <p>No. No account, no ads, no analytics. The app only talks to your camera, on the camera’s own WiFi network. It asks for Photos access only when you save a video.</p>
           </details>
           <details>
-            <summary>Can I update the camera firmware?</summary>
-            <p>No, and you don’t need to: no update was ever released and the app works with the camera’s original firmware. Don’t install firmware from another camera, you could make it unusable.</p>
+            <summary>Why isn’t the Android app on Google Play yet?</summary>
+            <p>Google requires new developer accounts to run a closed test for at least 14 days with at least 12 testers before releasing an app to everyone. Caméra Casque is in that phase: join the testers group to install it now from Google Play, and you will then get updates like any other app.</p>
           </details>
           <details>
-            <summary>Why TestFlight on iPhone?</summary>
-            <p>An app that controls a product whose brand has disappeared cannot be published on the App Store by an individual. TestFlight, Apple’s testing service, makes it simple to distribute and keep up to date.</p>
+            <summary>Can I update the camera firmware?</summary>
+            <p>No, and you don’t need to: no update was ever released and the app works with the camera’s original firmware. Don’t install firmware from another camera, you could make it unusable.</p>
           </details>
           <details>
             <summary>I found a bug or a feature is missing.</summary>
@@ -469,7 +460,7 @@
           <li><a href="privacy.html">Privacy</a></li>
         </ul>
       </nav>
-      <p class="legal">Caméra Casque is an independent project, not affiliated with or endorsed by Cambox Vision. Cambox® is a trademark of Cambox Vision, mentioned only to indicate compatibility. iPhone, App Store and TestFlight are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC. App images are demo screenshots. Camera photos: © Cambox Vision.</p>
+      <p class="legal">Caméra Casque is an independent project, not affiliated with or endorsed by Cambox Vision. Cambox® is a trademark of Cambox Vision, mentioned only to indicate compatibility. iPhone and App Store are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC. App images are demo screenshots. Camera photos: © Cambox Vision.</p>
     </div>
   </footer>
 </body>

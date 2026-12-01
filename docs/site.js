@@ -1,7 +1,7 @@
 // Every download / GitHub link on the site is built from these values.
 const CONFIG = {
   repo: 'nicocha/cameracasque', // GitHub "owner/name"
-  testflight: '', // public TestFlight invitation, e.g. "https://testflight.apple.com/join/XXXXXXXX"
+  appstore: 'https://apps.apple.com/fr/app/cam%C3%A9ra-casque/id6833159278',
   play: 'https://play.google.com/apps/testing/fr.cameracasque.app', // Google Play closed test, until the app is in production
   testers: 'https://groups.google.com/g/testeurs-cameracasque', // joining this group gives access to the test
 };
@@ -13,10 +13,9 @@ const LINKS = {
   issues: `${gh}/issues`,
   play: CONFIG.play,
   testers: CONFIG.testers,
-  testflight: CONFIG.testflight,
+  appstore: CONFIG.appstore,
 };
 
-// Until the TestFlight invitation exists, its buttons keep their in-page fallback (#installer).
 for (const a of document.querySelectorAll('a[data-link]')) {
   if (LINKS[a.dataset.link]) a.href = LINKS[a.dataset.link];
 }

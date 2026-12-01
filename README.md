@@ -50,7 +50,7 @@ sports équestres, sports mécaniques, karting, vélo, ski.
 - **Android** : test fermé Google Play, ouvert à tous. Rejoindre le groupe
   [Testeurs Caméra Casque](https://groups.google.com/g/testeurs-cameracasque), puis
   [l’invitation Google Play](https://play.google.com/apps/testing/fr.cameracasque.app).
-- **iPhone** : TestFlight puis App Store, en préparation (compte développeur en cours d’activation).
+- **iPhone** : [App Store](https://apps.apple.com/fr/app/cam%C3%A9ra-casque/id6833159278).
 
 Détails sur [cameracasque.fr](https://cameracasque.fr/#installer).
 
@@ -72,6 +72,21 @@ npx expo run:android --device   # téléphone Android branché
 ```
 
 Builds de production et publication sur les stores : EAS (`app/eas.json`), détails dans `app/README.md`.
+
+## Site web
+
+Site statique (HTML, CSS, JS), sans build. Pour le prévisualiser en local :
+
+```sh
+cd docs
+python3 -m http.server 8000     # puis http://localhost:8000 (anglais : /en/)
+```
+
+Passer par un serveur plutôt qu’ouvrir `index.html` directement : `docs/en/site.js` est un lien symbolique
+vers `docs/site.js`. Les liens de téléchargement (App Store, Google Play, GitHub) se règlent dans `CONFIG`,
+en haut de `docs/site.js`.
+
+Publication : un push sur `main` met le site en ligne via GitHub Pages (dossier `/docs`, domaine dans `docs/CNAME`).
 
 ## Contribuer
 
