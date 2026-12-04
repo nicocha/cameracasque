@@ -54,24 +54,36 @@ sports équestres, sports mécaniques, karting, vélo, ski.
 
 Détails sur [cameracasque.fr](https://cameracasque.fr/#installer).
 
+## Utiliser
+
+1. Allumer la caméra, activer son WiFi.
+2. Connecter le téléphone au WiFi de la caméra (SSID `CAMBOX…`).
+3. Ouvrir l’app : « Caméra non connectée » disparaît dès que la caméra répond.
+
+**Android** : ce WiFi n’a pas d’internet, donc Android peut envoyer le trafic par la 4G.
+Si l’app reste « Non connectée », choisissez « Rester connecté » au message d’Android
+ou coupez les données mobiles.
+
 ## Structure du dépôt
 
 ```
-app/         l’application (Expo / React Native) — voir app/README.md
+app/         l’application (Expo / React Native) — doc développeur : app/README.md
 app/store/   fiches et captures App Store (ios/) et Google Play (android/)
 docs/        le site web, publié par GitHub Pages (dossier /docs de la branche main)
 ```
 
 ## Compiler
 
+L’aperçu en direct passe par VLC (module natif) : **Expo Go ne suffit pas**, il faut un dev build.
+
 ```sh
 cd app
 npm install
-npx expo run:ios --device       # iPhone branché
-npx expo run:android --device   # téléphone Android branché
+npx expo run:ios --device       # iPhone branché (compte Apple, même gratuit)
+npx expo run:android --device   # téléphone Android branché, débogage USB activé
 ```
 
-Builds de production et publication sur les stores : EAS (`app/eas.json`), détails dans `app/README.md`.
+Architecture du code, protocoles des caméras, tests sans caméra et publication : [app/README.md](app/README.md).
 
 ## Site web
 
@@ -88,16 +100,22 @@ en haut de `docs/site.js`.
 
 Publication : un push sur `main` met le site en ligne via GitHub Pages (dossier `/docs`, domaine dans `docs/CNAME`).
 
+- Le site existe en français (`docs/`) et en anglais (`docs/en/`) : modifier les deux.
+- Après une modification du CSS ou du JS, incrémenter le `?v=` dans les pages HTML.
+- SEO : URL canonique, Open Graph, `sitemap.xml`, `robots.txt` et JSON-LD (`SoftwareApplication`, `FAQPage`).
+  Si la FAQ change, garder le bloc `FAQPage` identique au texte visible.
+
 ## Contribuer
 
-Les tickets et les pull requests sont les bienvenus. Avant d’envoyer une modification :
-`npx tsc --noEmit` et `node src/camera.check.ts` dans `app/`.
+Les tickets et les pull requests sont les bienvenus. Commencer par [app/README.md](app/README.md).
+Avant d’envoyer une modification : `npm run lint`, `npx tsc --noEmit` et `node src/camera.check.ts` dans `app/`.
 
 ## Licence et marques
 
 Code sous licence [MIT](LICENSE).
 
 Caméra Casque est un projet indépendant, non affilié à Cambox Vision et non approuvé par elle.
-Cambox® est une marque de Cambox Vision, citée uniquement pour indiquer la compatibilité.
+Cambox® est une marque de Cambox Vision (INPI n° 4380732), citée uniquement pour indiquer la compatibilité,
+jamais comme nom de l’app ni dans son icône.
 Les manuels et les applications d’origine de Cambox ne sont pas distribués dans ce dépôt.
 Photos des caméras sur le site : © Cambox Vision.
