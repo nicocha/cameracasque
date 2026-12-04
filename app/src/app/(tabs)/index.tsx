@@ -1,8 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrangementView, Host, RNHostView, VStack } from '@expo/ui/swift-ui';
-import { arrangementViewStyle, splitArrangementFixedLayoutSize, splitArrangementLayoutRatio } from '@expo/ui/swift-ui/modifiers';
+import {
+  arrangementViewStyle,
+  splitArrangementFixedLayoutSize,
+  splitArrangementLayoutRatio,
+} from '@expo/ui/swift-ui/modifiers';
 import { useFocusEffect } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import * as Haptics from 'expo-haptics';
@@ -42,7 +55,11 @@ export default function LiveScreen() {
 
   useFocusEffect(useCallback(() => setStatusBarStyle('light'), []));
 
-  const startPreview = () => { setPlaying(false); setFailed(false); setReady(true); };
+  const startPreview = () => {
+    setPlaying(false);
+    setFailed(false);
+    setReady(true);
+  };
 
   // On focus and whenever a recording ends (from the app or the camera's button): back to photo mode + preview.
   // Also covers coming back from Galerie, which leaves the camera in playback mode.
@@ -51,14 +68,25 @@ export default function LiveScreen() {
       if (!online || recording || !preview) return;
       let cancelled = false;
       setPreparing(true);
-      driver.prepareLive(() => cancelled)
-        .then((ok) => ok && startPreview(), (e) => Alert.alert(t('Impossible de préparer l’aperçu'), errMsg(e)))
+      driver
+        .prepareLive(() => cancelled)
+        .then(
+          (ok) => ok && startPreview(),
+          (e) => Alert.alert(t('Impossible de préparer l’aperçu'), errMsg(e)),
+        )
         .finally(() => setPreparing(false));
-      return () => { cancelled = true; setReady(false); };
+      return () => {
+        cancelled = true;
+        setReady(false);
+      };
     }, [online, driver, recording, preview]),
   );
 
-  const retry = () => { setPlaying(false); setFailed(false); setAttempt((a) => a + 1); };
+  const retry = () => {
+    setPlaying(false);
+    setFailed(false);
+    setAttempt((a) => a + 1);
+  };
 
   // A wedged camera stream never answers and VLC never reports an error: give up and offer Réessayer.
   // V4 Pro measured ~12 s to the first image on iPhone.
@@ -72,7 +100,10 @@ export default function LiveScreen() {
     if (!recording) return;
     const start = Date.now();
     const id = setInterval(() => setElapsed(Math.floor((Date.now() - start) / 1000)), 500);
-    return () => { clearInterval(id); setElapsed(0); };
+    return () => {
+      clearInterval(id);
+      setElapsed(0);
+    };
   }, [recording]);
 
   const run = async (title: string, fn: () => Promise<unknown>) => {
@@ -105,7 +136,13 @@ export default function LiveScreen() {
       await driver.startRecording();
       setRecording(true);
     } catch (e) {
-      if (preview) await driver.prepareLive(() => false).then((ok) => ok && startPreview(), () => {});
+      if (preview)
+        await driver
+          .prepareLive(() => false)
+          .then(
+            (ok) => ok && startPreview(),
+            () => {},
+          );
       throw e;
     }
   };
@@ -114,7 +151,11 @@ export default function LiveScreen() {
   const shutter = () => {
     if (locked) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    if (isVideo && recording) run(t('Arrêt de l’enregistrement impossible'), async () => { await driver.stopRecording(); setRecording(false); });
+    if (isVideo && recording)
+      run(t('Arrêt de l’enregistrement impossible'), async () => {
+        await driver.stopRecording();
+        setRecording(false);
+      });
     else if (isVideo) run(t('Enregistrement impossible'), startRecording);
     else run(t('Photo impossible'), () => driver.snapshot());
   };
@@ -141,7 +182,9 @@ export default function LiveScreen() {
           autoplay
           resizeMode="contain"
           onPlaying={() => setPlaying(true)}
-          onLoad={(e: { videoSize?: { width: number; height: number } }) => e.videoSize?.height && setAspect(e.videoSize.width / e.videoSize.height)}
+          onLoad={(e: { videoSize?: { width: number; height: number } }) =>
+            e.videoSize?.height && setAspect(e.videoSize.width / e.videoSize.height)
+          }
           onError={() => setFailed(true)}
           onEnd={() => setFailed(true)}
         />
@@ -166,11 +209,13 @@ export default function LiveScreen() {
             <Text style={s.retryText}>{t('Réessayer')}</Text>
           </Pressable>
         </View>
-      ) : !playing && (
-        <View style={s.failed}>
-          <ActivityIndicator color="#fff" />
-          <Text style={s.failedTitle}>{t('Connexion au flux…')}</Text>
-        </View>
+      ) : (
+        !playing && (
+          <View style={s.failed}>
+            <ActivityIndicator color="#fff" />
+            <Text style={s.failedTitle}>{t('Connexion au flux…')}</Text>
+          </View>
+        )
       )}
       {/* A toggle button in the frame's corner, like the Camera app's: filled in yellow while on. */}
       <Pressable
@@ -205,7 +250,9 @@ export default function LiveScreen() {
               accessibilityRole="tab"
               accessibilityState={{ selected, disabled: locked || recording }}
             >
-              <Text style={[s.modeText, { color: selected ? YELLOW : '#fff', opacity: recording && !selected ? 0.4 : 1 }]}>
+              <Text
+                style={[s.modeText, { color: selected ? YELLOW : '#fff', opacity: recording && !selected ? 0.4 : 1 }]}
+              >
                 {m === MODE.video ? t('VIDÉO') : t('PHOTO')}
               </Text>
             </Pressable>
@@ -218,9 +265,18 @@ export default function LiveScreen() {
           disabled={locked}
           style={({ pressed }) => [s.shutterRing, pressed && { opacity: 0.7 }]}
           accessibilityRole="button"
-          accessibilityLabel={t(isVideo ? (recording ? 'Arrêter l’enregistrement' : 'Enregistrer une vidéo') : 'Prendre une photo')}
+          accessibilityLabel={t(
+            isVideo ? (recording ? 'Arrêter l’enregistrement' : 'Enregistrer une vidéo') : 'Prendre une photo',
+          )}
         >
-          <View style={[s.shutterCore, isVideo ? s.coreVideo : s.corePhoto, recording && s.coreRecording, locked && { opacity: 0.5 }]} />
+          <View
+            style={[
+              s.shutterCore,
+              isVideo ? s.coreVideo : s.corePhoto,
+              recording && s.coreRecording,
+              locked && { opacity: 0.5 },
+            ]}
+          />
         </Pressable>
       </View>
     </>
@@ -286,7 +342,17 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row' },
   half: { flex: 1, justifyContent: 'center' },
   side: { width: 240, justifyContent: 'center' }, // fits « VIDÉO PHOTO »
-  previewBtn: { position: 'absolute', top: 8, right: 8, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0000008c' },
+  previewBtn: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#0000008c',
+  },
   previewOn: { backgroundColor: YELLOW },
   recPill: { backgroundColor: '#ff3b30', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
   recText: { color: '#fff', fontSize: 17, fontVariant: ['tabular-nums'], fontWeight: '600' },
@@ -300,7 +366,15 @@ const s = StyleSheet.create({
   modeBtn: { minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 4 },
   modeText: { fontSize: 13, fontWeight: '600', letterSpacing: 1.5 },
   shutterRow: { alignItems: 'center', paddingBottom: 32, paddingTop: 4 }, // clear of the floating tab bar
-  shutterRing: { width: 78, height: 78, borderRadius: 39, borderWidth: 4, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  shutterRing: {
+    width: 78,
+    height: 78,
+    borderRadius: 39,
+    borderWidth: 4,
+    borderColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   shutterCore: { width: 64, height: 64, borderRadius: 32 },
   corePhoto: { backgroundColor: '#fff' },
   coreVideo: { backgroundColor: '#ff3b30' },

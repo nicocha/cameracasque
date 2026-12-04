@@ -15,11 +15,20 @@ let queue: Promise<unknown> = Promise.resolve();
 export function videoThumb(url: string) {
   let p = thumbs.get(url);
   if (!p) {
-    const timeout = () => new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), THUMB_TIMEOUT_MS));
-    p = queue.then(() => Promise.race([VideoThumbnails.getThumbnailAsync(url, { time: 1000, quality: 0.5 }), timeout()])).then(
-      (t) => { done.set(url, t.uri); return t.uri; },
-      (e) => { thumbs.delete(url); throw e; },
-    );
+    const timeout = () =>
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), THUMB_TIMEOUT_MS));
+    p = queue
+      .then(() => Promise.race([VideoThumbnails.getThumbnailAsync(url, { time: 1000, quality: 0.5 }), timeout()]))
+      .then(
+        (t) => {
+          done.set(url, t.uri);
+          return t.uri;
+        },
+        (e) => {
+          thumbs.delete(url);
+          throw e;
+        },
+      );
     queue = p.catch(() => {});
     thumbs.set(url, p);
   }
@@ -30,7 +39,9 @@ export const cachedThumb = (f: CamFile) => f.thumb || done.get(f.url) || '';
 
 /** The Galerie's current list, handed to the viewer so it can swipe through it (too big for route params). */
 export const browsing: { files: CamFile[] } = { files: [] };
-export const setBrowsing = (files: CamFile[]) => { browsing.files = files; };
+export const setBrowsing = (files: CamFile[]) => {
+  browsing.files = files;
+};
 
 export const DENIED_MSG = 'Accès à Photos refusé. Autorisez-le dans Réglages > Caméra Casque.';
 

@@ -1,5 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, AppState, FlatList, Image, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  AppState,
+  FlatList,
+  Image,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
@@ -38,7 +50,13 @@ function Video({ url, onDuration }: { url: string; onDuration: (ms: number) => v
   const reload = () => {
     const a = at.current;
     a.failed = 0;
-    player.replaceAsync(url).then(() => { player.currentTime = a.time; if (a.playing) player.play(); }, () => {});
+    player.replaceAsync(url).then(
+      () => {
+        player.currentTime = a.time;
+        if (a.playing) player.play();
+      },
+      () => {},
+    );
   };
   const recover = () => {
     const a = at.current;
@@ -46,7 +64,9 @@ function Video({ url, onDuration }: { url: string; onDuration: (ms: number) => v
     else if (a.playing && !player.playing && near(a.paused)) player.play();
   };
   useEventListener(player, 'sourceLoad', (e) => e.duration > 0 && onDuration(e.duration * 1000));
-  useEventListener(player, 'timeUpdate', ({ currentTime }) => { if (currentTime > 0) at.current.time = currentTime; });
+  useEventListener(player, 'timeUpdate', ({ currentTime }) => {
+    if (currentTime > 0) at.current.time = currentTime;
+  });
   useEventListener(player, 'playingChange', ({ isPlaying }) => {
     const a = at.current;
     if (isPlaying) return void (a.playing = true);
@@ -61,7 +81,10 @@ function Video({ url, onDuration }: { url: string; onDuration: (ms: number) => v
   });
   // Back in the foreground (the display switch backgrounds the app): a stream that failed meanwhile reloads.
   useEffect(() => {
-    const sub = AppState.addEventListener('change', (state) => state === 'active' && player.status === 'error' && reload());
+    const sub = AppState.addEventListener(
+      'change',
+      (state) => state === 'active' && player.status === 'error' && reload(),
+    );
     return () => sub.remove();
   }, [player]); // eslint-disable-line react-hooks/exhaustive-deps -- reload only reads refs and the player
   const first = useRef(true);
@@ -73,7 +96,16 @@ function Video({ url, onDuration }: { url: string; onDuration: (ms: number) => v
     const t = setTimeout(() => at.current.playing && !player.playing && reload(), 1500);
     return () => clearTimeout(t);
   }, [width, height, player]); // eslint-disable-line react-hooks/exhaustive-deps -- on a display switch only
-  return <VideoView key={`${width}x${height}`} player={player} style={{ flex: 1 }} contentFit="contain" nativeControls allowsPictureInPicture={false} />;
+  return (
+    <VideoView
+      key={`${width}x${height}`}
+      player={player}
+      style={{ flex: 1 }}
+      contentFit="contain"
+      nativeControls
+      allowsPictureInPicture={false}
+    />
+  );
 }
 
 // Swipe left/right through the Galerie's list, like Photos. Only the visible page plays a video
@@ -102,7 +134,8 @@ export default function ViewerScreen() {
   if (!f) return null;
 
   const keepDuration = (path: string) => (e: { duration?: number }) => {
-    if (e.duration && e.duration > 0 && durations[path] !== e.duration) setDurations((d) => ({ ...d, [path]: e.duration! }));
+    if (e.duration && e.duration > 0 && durations[path] !== e.duration)
+      setDurations((d) => ({ ...d, [path]: e.duration! }));
   };
 
   const show = (i: number) => {
@@ -154,10 +187,14 @@ export default function ViewerScreen() {
     );
 
   const confirmRemove = () =>
-    Alert.alert(t(f.isVideo ? 'Supprimer la vidéo ?' : 'Supprimer la photo ?'), t('Elle sera effacée de la carte SD.'), [
-      { text: t('Annuler'), style: 'cancel' },
-      { text: t('Supprimer'), style: 'destructive', onPress: remove },
-    ]);
+    Alert.alert(
+      t(f.isVideo ? 'Supprimer la vidéo ?' : 'Supprimer la photo ?'),
+      t('Elle sera effacée de la carte SD.'),
+      [
+        { text: t('Annuler'), style: 'cancel' },
+        { text: t('Supprimer'), style: 'destructive', onPress: remove },
+      ],
+    );
 
   return (
     <>
@@ -171,35 +208,57 @@ export default function ViewerScreen() {
           contentStyle: { backgroundColor: V.bg },
           statusBarStyle: 'light',
           // Stack.Toolbar is iOS-only: Android gets its Close button here.
-          headerLeft: Platform.OS === 'android'
-            ? () => (
-                <Pressable onPress={() => router.back()} hitSlop={8} style={s.androidBtn} accessibilityRole="button" accessibilityLabel={t('Fermer')}>
-                  <SymbolView name={{ ios: 'xmark', android: 'close' }} size={24} tintColor={V.label} />
-                </Pressable>
-              )
-            : undefined,
+          headerLeft:
+            Platform.OS === 'android'
+              ? () => (
+                  <Pressable
+                    onPress={() => router.back()}
+                    hitSlop={8}
+                    style={s.androidBtn}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('Fermer')}
+                  >
+                    <SymbolView name={{ ios: 'xmark', android: 'close' }} size={24} tintColor={V.label} />
+                  </Pressable>
+                )
+              : undefined,
         }}
       />
       {Platform.OS === 'ios' && (
-      <>
-      <Stack.Toolbar placement="left" tintColor={V.label}>
-        {/* Standard Close button for a modal view (HIG › Toolbars: "Use the standard Back and Close buttons") */}
-        <Stack.Toolbar.Button icon="xmark" onPress={() => router.back()} accessibilityLabel={t('Fermer')} />
-      </Stack.Toolbar>
-      {/* iOS: native bottom toolbar. Delete confirms through a native menu, like Photos. */}
-      <Stack.Toolbar placement="bottom" tintColor={V.label}>
-        <Stack.Toolbar.Button icon="square.and.arrow.up" onPress={shareFile} disabled={saving} accessibilityLabel={t('Partager')} />
-        <Stack.Toolbar.Spacer />
-        <Stack.Toolbar.Button icon="square.and.arrow.down" onPress={save} disabled={saving} accessibilityLabel={t('Enregistrer dans Photos')} />
-        <Stack.Toolbar.Spacer />
-        <Stack.Toolbar.Menu icon="trash" accessibilityLabel={t('Supprimer')}>
-          <Stack.Toolbar.MenuAction icon="trash" destructive onPress={remove}>{t(f.isVideo ? 'Supprimer la vidéo' : 'Supprimer la photo')}</Stack.Toolbar.MenuAction>
-        </Stack.Toolbar.Menu>
-      </Stack.Toolbar>
-      </>
+        <>
+          <Stack.Toolbar placement="left" tintColor={V.label}>
+            {/* Standard Close button for a modal view (HIG › Toolbars: "Use the standard Back and Close buttons") */}
+            <Stack.Toolbar.Button icon="xmark" onPress={() => router.back()} accessibilityLabel={t('Fermer')} />
+          </Stack.Toolbar>
+          {/* iOS: native bottom toolbar. Delete confirms through a native menu, like Photos. */}
+          <Stack.Toolbar placement="bottom" tintColor={V.label}>
+            <Stack.Toolbar.Button
+              icon="square.and.arrow.up"
+              onPress={shareFile}
+              disabled={saving}
+              accessibilityLabel={t('Partager')}
+            />
+            <Stack.Toolbar.Spacer />
+            <Stack.Toolbar.Button
+              icon="square.and.arrow.down"
+              onPress={save}
+              disabled={saving}
+              accessibilityLabel={t('Enregistrer dans Photos')}
+            />
+            <Stack.Toolbar.Spacer />
+            <Stack.Toolbar.Menu icon="trash" accessibilityLabel={t('Supprimer')}>
+              <Stack.Toolbar.MenuAction icon="trash" destructive onPress={remove}>
+                {t(f.isVideo ? 'Supprimer la vidéo' : 'Supprimer la photo')}
+              </Stack.Toolbar.MenuAction>
+            </Stack.Toolbar.Menu>
+          </Stack.Toolbar>
+        </>
       )}
 
-      <SafeAreaView style={{ flex: 1, backgroundColor: V.bg, paddingRight: side }} edges={Platform.OS === 'ios' ? [] : ['bottom']}>
+      <SafeAreaView
+        style={{ flex: 1, backgroundColor: V.bg, paddingRight: side }}
+        edges={Platform.OS === 'ios' ? [] : ['bottom']}
+      >
         <FlatList
           ref={list}
           style={{ flex: 1 }}
@@ -222,7 +281,9 @@ export default function ViewerScreen() {
                   source={{ uri: item.isVideo ? cachedThumb(item) : item.url }}
                   style={{ flex: 1 }}
                   resizeMode="contain"
-                  accessibilityLabel={t(item.isVideo ? 'Vidéo, {date}' : 'Photo, {date}', { date: formatCamTime(item.time, locale()) })}
+                  accessibilityLabel={t(item.isVideo ? 'Vidéo, {date}' : 'Photo, {date}', {
+                    date: formatCamTime(item.time, locale()),
+                  })}
                 />
               )}
             </View>
@@ -230,7 +291,9 @@ export default function ViewerScreen() {
         />
         {/* Info bar, like Photos: file name, then grey metadata with symbols; progress replaces the metadata. */}
         <View style={[s.info, side ? { paddingBottom: 20 } : null]}>
-          <Text style={[s.name, { color: V.label }]} numberOfLines={1}>{f.name}</Text>
+          <Text style={[s.name, { color: V.label }]} numberOfLines={1}>
+            {f.name}
+          </Text>
           {status ? (
             <View style={s.meta} accessibilityLiveRegion="polite">
               {saving && <ActivityIndicator size="small" color={V.label} />}
@@ -239,28 +302,62 @@ export default function ViewerScreen() {
           ) : (
             <View style={s.meta}>
               {f.isVideo && (
-                <View style={s.metaItem} accessibilityLabel={durations[f.path] ? t('Durée {d}', { d: mmss(durations[f.path]) }) : t('Durée inconnue')}>
-                  <SymbolView name={{ ios: 'clock', android: 'schedule' }} size={13 * window.fontScale} tintColor={V.secondary} />
-                  <Text style={[s.metaText, s.tabular, { color: V.secondary }]}>{durations[f.path] ? mmss(durations[f.path]) : '–:––'}</Text>
+                <View
+                  style={s.metaItem}
+                  accessibilityLabel={
+                    durations[f.path] ? t('Durée {d}', { d: mmss(durations[f.path]) }) : t('Durée inconnue')
+                  }
+                >
+                  <SymbolView
+                    name={{ ios: 'clock', android: 'schedule' }}
+                    size={13 * window.fontScale}
+                    tintColor={V.secondary}
+                  />
+                  <Text style={[s.metaText, s.tabular, { color: V.secondary }]}>
+                    {durations[f.path] ? mmss(durations[f.path]) : '–:––'}
+                  </Text>
                 </View>
               )}
               <View style={s.metaItem}>
-                <SymbolView name={{ ios: 'internaldrive', android: 'sd_card' }} size={13 * window.fontScale} tintColor={V.secondary} />
+                <SymbolView
+                  name={{ ios: 'internaldrive', android: 'sd_card' }}
+                  size={13 * window.fontScale}
+                  tintColor={V.secondary}
+                />
                 <Text style={[s.metaText, { color: V.secondary }]}>{mo(f.size)}</Text>
               </View>
-              <Text style={[s.metaText, s.tabular, s.position, { color: V.secondary }]}>{t('{i} sur {n}', { i: index + 1, n: files.length })}</Text>
+              <Text style={[s.metaText, s.tabular, s.position, { color: V.secondary }]}>
+                {t('{i} sur {n}', { i: index + 1, n: files.length })}
+              </Text>
             </View>
           )}
         </View>
         {Platform.OS === 'android' && (
           <View style={s.androidBar}>
-            <Pressable onPress={shareFile} disabled={saving} style={s.androidBtn} accessibilityRole="button" accessibilityLabel={t('Partager')}>
+            <Pressable
+              onPress={shareFile}
+              disabled={saving}
+              style={s.androidBtn}
+              accessibilityRole="button"
+              accessibilityLabel={t('Partager')}
+            >
               <SymbolView name={{ ios: 'square.and.arrow.up', android: 'share' }} size={24} tintColor={V.label} />
             </Pressable>
-            <Pressable onPress={save} disabled={saving} style={s.androidBtn} accessibilityRole="button" accessibilityLabel={t('Télécharger')}>
+            <Pressable
+              onPress={save}
+              disabled={saving}
+              style={s.androidBtn}
+              accessibilityRole="button"
+              accessibilityLabel={t('Télécharger')}
+            >
               <SymbolView name={{ ios: 'square.and.arrow.down', android: 'download' }} size={24} tintColor={V.label} />
             </Pressable>
-            <Pressable onPress={confirmRemove} style={s.androidBtn} accessibilityRole="button" accessibilityLabel={t('Supprimer')}>
+            <Pressable
+              onPress={confirmRemove}
+              style={s.androidBtn}
+              accessibilityRole="button"
+              accessibilityLabel={t('Supprimer')}
+            >
               <SymbolView name={{ ios: 'trash', android: 'delete' }} size={24} tintColor={V.label} />
             </Pressable>
           </View>

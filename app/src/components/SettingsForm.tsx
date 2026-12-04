@@ -18,7 +18,17 @@ export type SettingsFormProps = {
 
 type Choice = Extract<Setting, { options: unknown }>;
 
-function Row({ title, summary, color, onPress }: { title: string; summary?: string; color?: ColorValue; onPress?: () => void }) {
+function Row({
+  title,
+  summary,
+  color,
+  onPress,
+}: {
+  title: string;
+  summary?: string;
+  color?: ColorValue;
+  onPress?: () => void;
+}) {
   const c = useColors();
   return (
     <Pressable
@@ -39,7 +49,16 @@ function Row({ title, summary, color, onPress }: { title: string; summary?: stri
 // a tap opens a radio-button dialog. @expo/ui's ListItem squeezed its label to one letter per line
 // as soon as a dropdown sat in the trailing slot. iOS uses SettingsForm.ios.tsx.
 // The drivers' labels are in French: translated here.
-export default function SettingsForm({ sections, values, camera, firmware, battery, actionValues, onSelect, onAction }: SettingsFormProps) {
+export default function SettingsForm({
+  sections,
+  values,
+  camera,
+  firmware,
+  battery,
+  actionValues,
+  onSelect,
+  onAction,
+}: SettingsFormProps) {
   const c = useColors();
   const [open, setOpen] = useState<Choice | null>(null);
 
@@ -48,7 +67,9 @@ export default function SettingsForm({ sections, values, camera, firmware, batte
       <ScrollView style={{ backgroundColor: c.bg }} contentContainerStyle={s.content}>
         {sections.map((sec) => (
           <View key={sec.title} style={s.section}>
-            <Text style={[s.header, { color: c.tint }]} accessibilityRole="header">{t(sec.title)}</Text>
+            <Text style={[s.header, { color: c.tint }]} accessibilityRole="header">
+              {t(sec.title)}
+            </Text>
             {sec.items.map((it) =>
               'options' in it ? (
                 <Row
@@ -68,12 +89,16 @@ export default function SettingsForm({ sections, values, camera, firmware, batte
               ),
             )}
             {(sec.footer || sec.title === 'WiFi') && (
-              <Text style={[s.footer, { color: c.secondary }]}>{t(sec.footer ?? 'Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.')}</Text>
+              <Text style={[s.footer, { color: c.secondary }]}>
+                {t(sec.footer ?? 'Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.')}
+              </Text>
             )}
           </View>
         ))}
         <View style={s.section}>
-          <Text style={[s.header, { color: c.tint }]} accessibilityRole="header">{t('Informations')}</Text>
+          <Text style={[s.header, { color: c.tint }]} accessibilityRole="header">
+            {t('Informations')}
+          </Text>
           <Row title={t('Caméra')} summary={camera} />
           <Row title={t('Batterie')} summary={t(battery)} />
           <Row title={t('Version du firmware')} summary={firmware} />
