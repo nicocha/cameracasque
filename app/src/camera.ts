@@ -40,7 +40,15 @@ export function parseStatus(xml: string): Record<string, number> {
   return Object.fromEntries(cmds.map((c, i) => [c, Number(sts[i])]));
 }
 
-export type CamFile = { name: string; path: string; size: number; time: string; url: string; thumb: string; isVideo: boolean };
+export type CamFile = {
+  name: string;
+  path: string;
+  size: number;
+  time: string;
+  url: string;
+  thumb: string;
+  isVideo: boolean;
+};
 
 /** cmd 3015 file list. FPATH looks like A:\DCIM\MOVIE\2024_0101_120000.MOV */
 export function parseFiles(xml: string): CamFile[] {
@@ -89,7 +97,11 @@ export const batteryLabel = (n: number | null) =>
   n === null || Number.isNaN(n) ? '—' : (['Pleine', 'Bonne', 'Moyenne', 'Faible', 'Vide'][n] ?? 'En charge');
 
 export const cam = {
-  heartbeat: () => get('cmd=3016', 3000).then(() => true, () => false),
+  heartbeat: () =>
+    get('cmd=3016', 3000).then(
+      () => true,
+      () => false,
+    ),
   getMode: async () => parseStatus(await get('cmd=3016'))['3016'],
   setMode: (m: number) => cmd(3001, { par: m }),
   record: (on: boolean) => cmd(2001, { par: on ? 1 : 0 }),
@@ -103,7 +115,10 @@ export const cam = {
   /** cmd 3029 (standard Novatek, not used by the original app, which read the SSID from Android's WiFi API) */
   wifi: async () => {
     const xml = await get('cmd=3029');
-    return { ssid: tags(xml, 'SSID')[0] as string | undefined, password: tags(xml, 'PASSPHRASE')[0] as string | undefined };
+    return {
+      ssid: tags(xml, 'SSID')[0] as string | undefined,
+      password: tags(xml, 'PASSPHRASE')[0] as string | undefined,
+    };
   },
   /** cmd 3012: String0 = model ("675", "BP…"), String3 = firmware version */
   model: async () => tags(await get('cmd=3012'), 'String'),
@@ -205,10 +220,24 @@ export type Section = { title: string; items: Setting[]; footer?: string };
 const list = (labels: string[]): Option[] => labels.map((label, value) => ({ value, label }));
 const OFF_ON = ['Désactivé', 'Activé'];
 
-const MENU_LABELS: Record<string, string> = { OFF: 'Désactivé', ON: 'Activé', HIGH: 'Max', MED: 'Moyen', LOW: 'Min', '0.0': '0', '2MHD': '2 Mpx (16:9)' };
+const MENU_LABELS: Record<string, string> = {
+  OFF: 'Désactivé',
+  ON: 'Activé',
+  HIGH: 'Max',
+  MED: 'Moyen',
+  LOW: 'Min',
+  '0.0': '0',
+  '2MHD': '2 Mpx (16:9)',
+};
 function menuLabel(cmd: string, id: string) {
   if (cmd === '3007' && id === 'ON') return 'Désactivé'; // "auto power off: ON" = never turn off (original app: "Off")
-  return MENU_LABELS[id] ?? id.replace(/^(\d+)MIN$/, '$1 min').replace(/^(\d+)SEC$/, '$1 s').replace(/^(\d+)M$/, '$1 Mpx');
+  return (
+    MENU_LABELS[id] ??
+    id
+      .replace(/^(\d+)MIN$/, '$1 min')
+      .replace(/^(\d+)SEC$/, '$1 s')
+      .replace(/^(\d+)M$/, '$1 Mpx')
+  );
 }
 
 /** cmd 3031: the firmware's own option list per setting. Index = value to send. Kept whole: see dedupe(). */
@@ -240,22 +269,66 @@ export function settingsFor(is675: boolean, menu: Record<string, Option[]> = {})
 
 function staticSettings(is675: boolean): Section[] {
   const movie: Setting[] = [
-    { cmd: 2002, label: 'Résolution vidéo', options: is675 ? list(['2K 30 i/s', '1080p 30 i/s', '720p 60 i/s']) : list(['1080p 30 i/s', '720p 60 i/s']) },
-    { cmd: 2003, label: 'Durée des fichiers vidéo', options: is675 ? list(['Désactivé', '3 min', '5 min', '10 min', '15 min', '30 min']) : list(['5 min', '15 min', '30 min']) },
+    {
+      cmd: 2002,
+      label: 'Résolution vidéo',
+      options: is675 ? list(['2K 30 i/s', '1080p 30 i/s', '720p 60 i/s']) : list(['1080p 30 i/s', '720p 60 i/s']),
+    },
+    {
+      cmd: 2003,
+      label: 'Durée des fichiers vidéo',
+      options: is675
+        ? list(['Désactivé', '3 min', '5 min', '10 min', '15 min', '30 min'])
+        : list(['5 min', '15 min', '30 min']),
+    },
     ...(is675 ? [{ cmd: 2004, label: 'WDR', options: list(OFF_ON) }] : []),
     { cmd: 2007, label: 'Volume audio', options: list(['Max', 'Moyen', 'Min', 'Désactivé']) },
     { cmd: 2008, label: 'Incrustation de la date', options: list(OFF_ON) },
-    ...(is675 ? [{ cmd: 2019, label: 'Intervalle vidéo (timelapse)', options: list(['Désactivé', '1 s', '2 s', '5 s', '10 s', '30 s', '60 s']) }] : []),
+    ...(is675
+      ? [
+          {
+            cmd: 2019,
+            label: 'Intervalle vidéo (timelapse)',
+            options: list(['Désactivé', '1 s', '2 s', '5 s', '10 s', '30 s', '60 s']),
+          },
+        ]
+      : []),
   ];
   return [
     { title: 'Vidéo', items: movie },
     {
       title: 'Photo',
       items: [
-        { cmd: 1002, label: 'Résolution photo', options: is675 ? list(['20M', '16M', '12M', '10M', '8M', '5M', '3M', 'VGA']) : list(['12 Mpx', '8 Mpx']) },
-        { cmd: 1007, label: 'Balance des blancs', options: list(['Auto', 'Jour', 'Nuageux', 'Tungstène', 'Fluorescent']) },
+        {
+          cmd: 1002,
+          label: 'Résolution photo',
+          options: is675 ? list(['20M', '16M', '12M', '10M', '8M', '5M', '3M', 'VGA']) : list(['12 Mpx', '8 Mpx']),
+        },
+        {
+          cmd: 1007,
+          label: 'Balance des blancs',
+          options: list(['Auto', 'Jour', 'Nuageux', 'Tungstène', 'Fluorescent']),
+        },
         { cmd: 9001, label: 'Rafale', options: list(['1 photo', '3 photos', '5 photos']) },
-        { cmd: 2005, label: 'Exposition', options: list(['+2.0', '+5/3', '+4/3', '+1.0', '+2/3', '+1/3', '0', '-1/3', '-2/3', '-1.0', '-4/3', '-5/3', '-2.0']) },
+        {
+          cmd: 2005,
+          label: 'Exposition',
+          options: list([
+            '+2.0',
+            '+5/3',
+            '+4/3',
+            '+1.0',
+            '+2/3',
+            '+1/3',
+            '0',
+            '-1/3',
+            '-2/3',
+            '-1.0',
+            '-4/3',
+            '-5/3',
+            '-2.0',
+          ]),
+        },
       ],
     },
     {

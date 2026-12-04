@@ -18,15 +18,9 @@ export type SettingsFormProps = {
 
 type Choice = Extract<Setting, { options: unknown }>;
 
-// Android: Material settings pattern (a list preference). Title with the current value as summary;
-// a tap opens a radio-button dialog. @expo/ui's ListItem squeezed its label to one letter per line
-// as soon as a dropdown sat in the trailing slot. iOS uses SettingsForm.ios.tsx.
-// The drivers' labels are in French: translated here.
-export default function SettingsForm({ sections, values, camera, firmware, battery, actionValues, onSelect, onAction }: SettingsFormProps) {
+function Row({ title, summary, color, onPress }: { title: string; summary?: string; color?: ColorValue; onPress?: () => void }) {
   const c = useColors();
-  const [open, setOpen] = useState<Choice | null>(null);
-
-  const Row = ({ title, summary, color, onPress }: { title: string; summary?: string; color?: ColorValue; onPress?: () => void }) => (
+  return (
     <Pressable
       onPress={onPress}
       disabled={!onPress}
@@ -39,6 +33,15 @@ export default function SettingsForm({ sections, values, camera, firmware, batte
       {summary !== undefined && <Text style={[s.summary, { color: c.secondary }]}>{summary}</Text>}
     </Pressable>
   );
+}
+
+// Android: Material settings pattern (a list preference). Title with the current value as summary;
+// a tap opens a radio-button dialog. @expo/ui's ListItem squeezed its label to one letter per line
+// as soon as a dropdown sat in the trailing slot. iOS uses SettingsForm.ios.tsx.
+// The drivers' labels are in French: translated here.
+export default function SettingsForm({ sections, values, camera, firmware, battery, actionValues, onSelect, onAction }: SettingsFormProps) {
+  const c = useColors();
+  const [open, setOpen] = useState<Choice | null>(null);
 
   return (
     <>

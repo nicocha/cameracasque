@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
     ActivityIndicator,
     Alert,
@@ -17,7 +17,7 @@ import { setStatusBarStyle } from "expo-status-bar";
 import { SymbolView } from "expo-symbols";
 import * as Haptics from "expo-haptics";
 import { CamFile, dateRange, formatCamTime as formatDate, parseCamTime } from "../../../camera";
-import { browsing, DENIED_MSG, photosAllowed, saveToPhotos, share, videoThumb } from "../../../media";
+import { setBrowsing, DENIED_MSG, photosAllowed, saveToPhotos, share, videoThumb } from "../../../media";
 import { locale, t } from "../../../i18n";
 import { errMsg, NotConnected, sideBarWidth, Unavailable, useCamera, useColors, useLang } from "../../../shared";
 
@@ -45,8 +45,8 @@ export default function GalleryScreen() {
     const router = useRouter();
 
     const open = (f: CamFile) => {
-        browsing.files = files ?? [];
-        router.push({ pathname: "/view", params: { index: String(browsing.files.indexOf(f)) } });
+        setBrowsing(files ?? []);
+        router.push({ pathname: "/view", params: { index: String((files ?? []).indexOf(f)) } });
     };
 
     // Takes a while: on a V4 it first takes the camera out of preview mode (~7 s). The pull-to-refresh spinner
@@ -79,10 +79,10 @@ export default function GalleryScreen() {
     const refresh = () => load(true);
 
     // Stable ref required by FlatList.
-    const onViewable = useRef(({ viewableItems }: { viewableItems: { item: CamFile }[] }) => {
+    const onViewable = useCallback(({ viewableItems }: { viewableItems: { item: CamFile }[] }) => {
         const times = viewableItems.map((v) => parseCamTime(v.item.time)).filter((d) => !isNaN(+d));
         if (times.length) setRange(dateRange(times[0], times[times.length - 1], locale()));
-    }).current;
+    }, []);
 
     const exitSelection = () => {
         setSelecting(false);

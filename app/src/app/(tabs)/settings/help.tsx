@@ -14,8 +14,18 @@ const SITE = 'https://www.cameracasque.fr';
 
 // One manual per family; the connected camera picks the first one shown.
 const MODELS = [
-  { key: 'v3', label: 'Cambox V3+', topics: { fr: HELP_V3, en: HELP_V3_EN }, source: 'D’après le manuel d’utilisation Cambox V3+ (réf. 232023).' },
-  { key: 'v4', label: 'Cambox V4', topics: { fr: HELP_V4, en: HELP_V4_EN }, source: 'D’après les notices Cambox V4, V4+ et V4 Pro (2022 et 2024).' },
+  {
+    key: 'v3',
+    label: 'Cambox V3+',
+    topics: { fr: HELP_V3, en: HELP_V3_EN },
+    source: 'D’après le manuel d’utilisation Cambox V3+ (réf. 232023).',
+  },
+  {
+    key: 'v4',
+    label: 'Cambox V4',
+    topics: { fr: HELP_V4, en: HELP_V4_EN },
+    source: 'D’après les notices Cambox V4, V4+ et V4 Pro (2022 et 2024).',
+  },
 ] as const;
 
 export default function HelpScreen() {
@@ -30,28 +40,40 @@ export default function HelpScreen() {
   return (
     <>
       <Stack.Screen options={{ title: t('Aide') }} />
-      <ScrollView contentInsetAdjustmentBehavior="automatic" style={{ backgroundColor: c.bg }} contentContainerStyle={[s.content, { paddingRight: 16 + side }]}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        style={{ backgroundColor: c.bg }}
+        contentContainerStyle={[s.content, { paddingRight: 16 + side }]}
+      >
         {/* iOS: the system segmented control. Android: the same choice drawn as Material-style segments. */}
         {Platform.OS === 'ios' ? (
           <Host matchContents={{ vertical: true }}>
-            <Picker selection={model} onSelectionChange={(i: number) => setModel(i)} modifiers={[pickerStyle('segmented')]}>
-              {MODELS.map((m, i) => <SwiftText key={m.key} modifiers={[tag(i)]}>{m.label}</SwiftText>)}
+            <Picker
+              selection={model}
+              onSelectionChange={(i: number) => setModel(i)}
+              modifiers={[pickerStyle('segmented')]}
+            >
+              {MODELS.map((m, i) => (
+                <SwiftText key={m.key} modifiers={[tag(i)]}>
+                  {m.label}
+                </SwiftText>
+              ))}
             </Picker>
           </Host>
         ) : (
-        <View style={[s.segments, { backgroundColor: c.fill }]} accessibilityRole="tablist">
-          {MODELS.map((m, i) => (
-            <Pressable
-              key={m.key}
-              onPress={() => setModel(i)}
-              style={[s.segment, i === model && { backgroundColor: c.bg }]}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: i === model }}
-            >
-              <Text style={[s.segmentText, { color: c.label }, i === model && { fontWeight: '600' }]}>{m.label}</Text>
-            </Pressable>
-          ))}
-        </View>
+          <View style={[s.segments, { backgroundColor: c.fill }]} accessibilityRole="tablist">
+            {MODELS.map((m, i) => (
+              <Pressable
+                key={m.key}
+                onPress={() => setModel(i)}
+                style={[s.segment, i === model && { backgroundColor: c.bg }]}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: i === model }}
+              >
+                <Text style={[s.segmentText, { color: c.label }, i === model && { fontWeight: '600' }]}>{m.label}</Text>
+              </Pressable>
+            ))}
+          </View>
         )}
         {topics.map((t) => (
           <View key={t.title} style={s.topic}>
@@ -66,12 +88,18 @@ export default function HelpScreen() {
                   <Text style={[s.body, { color: c.label, flex: 1 }]}>{p.slice(2)}</Text>
                 </View>
               ) : (
-                <Text key={p} style={[s.body, { color: c.label }]}>{p}</Text>
+                <Text key={p} style={[s.body, { color: c.label }]}>
+                  {p}
+                </Text>
               ),
             )}
             {t.note && (
               <View style={[s.note, { backgroundColor: c.fill }]}>
-                <SymbolView name={{ ios: 'exclamationmark.triangle.fill', android: 'warning' }} size={17} tintColor="#ff9f0a" />
+                <SymbolView
+                  name={{ ios: 'exclamationmark.triangle.fill', android: 'warning' }}
+                  size={17}
+                  tintColor="#ff9f0a"
+                />
                 <Text style={[s.noteText, { color: c.label }]}>{t.note}</Text>
               </View>
             )}

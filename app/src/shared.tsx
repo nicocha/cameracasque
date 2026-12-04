@@ -46,7 +46,15 @@ type CameraState = {
   setRecording: (r: boolean) => void;
 };
 
-const Ctx = createContext<CameraState>({ online: null, driver: v3, model: [], recording: false, battery: '—', menu: {}, setRecording: () => {} });
+const Ctx = createContext<CameraState>({
+  online: null,
+  driver: v3,
+  model: [],
+  recording: false,
+  battery: '—',
+  menu: {},
+  setRecording: () => {},
+});
 export const useCamera = () => useContext(Ctx);
 
 // The phone is on one camera's WiFi: ask both models, keep the one that answers.
@@ -79,7 +87,9 @@ export function CameraProvider({ children }: { children: ReactNode }) {
         if (ev[EVENT.battery] !== undefined && ev[EVENT.battery] !== -1) setBattery(batteryLabel(ev[EVENT.battery]));
       });
       sock.on('error', () => {});
-      sock.on('close', () => { sock = null; });
+      sock.on('close', () => {
+        sock = null;
+      });
     };
 
     const tick = async () => {
@@ -87,7 +97,14 @@ export function CameraProvider({ children }: { children: ReactNode }) {
       setOnline(!!d);
       if (d && d !== current) {
         setDriver(d);
-        d.connect().then((info) => { setModel(info.model); setBattery(info.battery); setMenu(info.menu); }, () => {});
+        d.connect().then(
+          (info) => {
+            setModel(info.model);
+            setBattery(info.battery);
+            setMenu(info.menu);
+          },
+          () => {},
+        );
       }
       if (d === v3 && !sock) openSocket();
       if (d?.isRecording) d.isRecording().then(setRecording, () => {});
@@ -100,21 +117,37 @@ export function CameraProvider({ children }: { children: ReactNode }) {
     };
     tick();
     const id = setInterval(tick, HEARTBEAT_MS);
-    return () => { clearInterval(id); sock?.destroy(); };
+    return () => {
+      clearInterval(id);
+      sock?.destroy();
+    };
   }, []);
 
-  return <Ctx.Provider value={{ online, driver, model, recording, battery, menu, setRecording }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ online, driver, model, recording, battery, menu, setRecording }}>{children}</Ctx.Provider>
+  );
 }
 
 // Values of the iOS semantic colors, light and dark: Android's palette, and screens that are always dark.
 export const palette = {
-  light: { bg: '#ffffff', label: '#000000', secondary: '#3c3c4399', fill: '#7676801f', tint: '#007aff', red: '#ff3b30' },
+  light: {
+    bg: '#ffffff',
+    label: '#000000',
+    secondary: '#3c3c4399',
+    fill: '#7676801f',
+    tint: '#007aff',
+    red: '#ff3b30',
+  },
   dark: { bg: '#000000', label: '#ffffff', secondary: '#ebebf599', fill: '#7676803d', tint: '#0a84ff', red: '#ff453a' },
 };
 // iOS: the system colors themselves, which also follow Increase Contrast.
 const system = Platform.OS === 'ios' && {
-  bg: PlatformColor('systemBackground'), label: PlatformColor('label'), secondary: PlatformColor('secondaryLabel'),
-  fill: PlatformColor('tertiarySystemFill'), tint: PlatformColor('link'), red: PlatformColor('systemRed'),
+  bg: PlatformColor('systemBackground'),
+  label: PlatformColor('label'),
+  secondary: PlatformColor('secondaryLabel'),
+  fill: PlatformColor('tertiarySystemFill'),
+  tint: PlatformColor('link'),
+  red: PlatformColor('systemRed'),
 };
 export const useColors = () => {
   const scheme = useColorScheme();
@@ -141,8 +174,20 @@ export const errMsg = (e: unknown) => {
 export const appVersion = `Caméra Casque ${nativeApplicationVersion ?? ''} (${nativeBuildVersion ?? '?'})`;
 
 /** Equivalent of UIContentUnavailableConfiguration: symbol, title, explanation. */
-export function Unavailable({ symbol, title, message, dark, action, footer }: {
-  symbol: SymbolViewProps['name']; title: string; message: string; dark?: boolean; action?: { label: string; onPress: () => void }; footer?: string;
+export function Unavailable({
+  symbol,
+  title,
+  message,
+  dark,
+  action,
+  footer,
+}: {
+  symbol: SymbolViewProps['name'];
+  title: string;
+  message: string;
+  dark?: boolean;
+  action?: { label: string; onPress: () => void };
+  footer?: string;
 }) {
   const system = useColors();
   const c = dark ? palette.dark : system;
@@ -170,7 +215,10 @@ export function NotConnected({ dark }: { dark?: boolean }) {
       dark={dark}
       symbol={{ ios: 'wifi.slash', android: 'wifi_off' }}
       title={t('Caméra non connectée')}
-      message={t('Rejoignez le réseau WiFi de la caméra dans les Réglages du téléphone.') + (Platform.OS === 'android' ? `\n\n${t('Si la connexion échoue, désactivez les données mobiles.')}` : '')}
+      message={
+        t('Rejoignez le réseau WiFi de la caméra dans les Réglages du téléphone.') +
+        (Platform.OS === 'android' ? `\n\n${t('Si la connexion échoue, désactivez les données mobiles.')}` : '')
+      }
       action={{ label: t('Comment connecter la caméra'), onPress: () => router.push('/settings/help') }}
       footer={appVersion}
     />

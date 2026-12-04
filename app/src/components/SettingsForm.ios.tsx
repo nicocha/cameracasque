@@ -5,7 +5,16 @@ import { t } from '../i18n';
 
 // Real SwiftUI Form: system fonts, grouped-inset rows and menu pickers exactly like the Settings app.
 // The drivers' labels are in French: translated here.
-export default function SettingsForm({ sections, values, camera, firmware, battery, actionValues, onSelect, onAction }: SettingsFormProps) {
+export default function SettingsForm({
+  sections,
+  values,
+  camera,
+  firmware,
+  battery,
+  actionValues,
+  onSelect,
+  onAction,
+}: SettingsFormProps) {
   return (
     <Host style={{ flex: 1 }}>
       <Form>
@@ -13,7 +22,13 @@ export default function SettingsForm({ sections, values, camera, firmware, batte
           <Section
             key={sec.title}
             title={t(sec.title)}
-            footer={sec.footer ? <Text>{t(sec.footer)}</Text> : sec.title === 'WiFi' ? <Text>{t('Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.')}</Text> : undefined}
+            footer={
+              sec.footer ? (
+                <Text>{t(sec.footer)}</Text>
+              ) : sec.title === 'WiFi' ? (
+                <Text>{t('Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.')}</Text>
+              ) : undefined
+            }
           >
             {sec.items.map((it) =>
               'options' in it ? (
@@ -26,7 +41,11 @@ export default function SettingsForm({ sections, values, camera, firmware, batte
                   onSelectionChange={(i: number | null) => i !== null && onSelect(it, i)}
                   modifiers={[pickerStyle('menu')]}
                 >
-                  {it.options.map((o) => <Text key={o.value} modifiers={[tag(o.value)]}>{t(o.label)}</Text>)}
+                  {it.options.map((o) => (
+                    <Text key={o.value} modifiers={[tag(o.value)]}>
+                      {t(o.label)}
+                    </Text>
+                  ))}
                 </Picker>
               ) : actionValues[it.cmd] ? (
                 // Settings-app style row: label + current value in secondary, tappable to edit
@@ -34,11 +53,18 @@ export default function SettingsForm({ sections, values, camera, firmware, batte
                   <HStack>
                     <Text modifiers={[foregroundStyle({ type: 'hierarchical', style: 'primary' })]}>{t(it.label)}</Text>
                     <Spacer />
-                    <Text modifiers={[foregroundStyle({ type: 'hierarchical', style: 'secondary' })]}>{actionValues[it.cmd]!}</Text>
+                    <Text modifiers={[foregroundStyle({ type: 'hierarchical', style: 'secondary' })]}>
+                      {actionValues[it.cmd]!}
+                    </Text>
                   </HStack>
                 </Button>
               ) : (
-                <Button key={it.cmd} label={t(it.label)} role={it.action === 'confirm' ? 'destructive' : 'default'} onPress={() => onAction(it)} />
+                <Button
+                  key={it.cmd}
+                  label={t(it.label)}
+                  role={it.action === 'confirm' ? 'destructive' : 'default'}
+                  onPress={() => onAction(it)}
+                />
               ),
             )}
           </Section>

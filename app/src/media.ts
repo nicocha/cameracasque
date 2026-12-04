@@ -30,6 +30,7 @@ export const cachedThumb = (f: CamFile) => f.thumb || done.get(f.url) || '';
 
 /** The Galerie's current list, handed to the viewer so it can swipe through it (too big for route params). */
 export const browsing: { files: CamFile[] } = { files: [] };
+export const setBrowsing = (files: CamFile[]) => { browsing.files = files; };
 
 export const DENIED_MSG = 'Accès à Photos refusé. Autorisez-le dans Réglages > Caméra Casque.';
 

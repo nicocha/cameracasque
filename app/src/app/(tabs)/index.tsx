@@ -69,10 +69,10 @@ export default function LiveScreen() {
   }, [ready, preview, failed, playing, attempt]);
 
   useEffect(() => {
-    if (!recording) return setElapsed(0);
+    if (!recording) return;
     const start = Date.now();
     const id = setInterval(() => setElapsed(Math.floor((Date.now() - start) / 1000)), 500);
-    return () => clearInterval(id);
+    return () => { clearInterval(id); setElapsed(0); };
   }, [recording]);
 
   const run = async (title: string, fn: () => Promise<unknown>) => {

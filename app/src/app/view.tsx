@@ -7,7 +7,7 @@ import * as Haptics from 'expo-haptics';
 import { useEventListener } from 'expo';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { CamFile, formatCamTime } from '../camera';
-import { browsing, cachedThumb, DENIED_MSG, photosAllowed, saveToPhotos, share } from '../media';
+import { browsing, cachedThumb, setBrowsing, DENIED_MSG, photosAllowed, saveToPhotos, share } from '../media';
 import { locale, t } from '../i18n';
 import { errMsg, sideBarWidth, useCamera, useLang } from '../shared';
 
@@ -144,7 +144,7 @@ export default function ViewerScreen() {
     driver.deleteFile(f).then(
       () => {
         const rest = files.filter((x) => x !== f);
-        browsing.files = rest;
+        setBrowsing(rest);
         if (!rest.length) return router.back();
         setFiles(rest);
         setIndex(Math.min(index, rest.length - 1));

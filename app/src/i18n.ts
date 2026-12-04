@@ -9,7 +9,9 @@ const listeners = new Set<() => void>();
 export const getLang = () => lang;
 export const subscribe = (f: () => void) => {
   listeners.add(f);
-  return () => { listeners.delete(f); };
+  return () => {
+    listeners.delete(f);
+  };
 };
 export function setLang(l: Lang) {
   if (l === lang) return;
@@ -36,37 +38,42 @@ export function t(fr: string, p: Params = {}) {
 
 export const EN: Record<string, string> = {
   // Tabs and titles
-  'Caméra': 'Camera',
-  'Galerie': 'Gallery',
-  'Réglages': 'Settings',
-  'Aide': 'Help',
-  'Langue': 'Language',
-  'Automatique': 'Automatic',
+  Caméra: 'Camera',
+  Galerie: 'Gallery',
+  Réglages: 'Settings',
+  Aide: 'Help',
+  Langue: 'Language',
+  Automatique: 'Automatic',
 
   // Common
-  'Annuler': 'Cancel',
-  'Enregistrer': 'Save',
-  'Supprimer': 'Delete',
-  'Réessayer': 'Try Again',
-  'Fermer': 'Close',
-  'Partager': 'Share',
+  Annuler: 'Cancel',
+  Enregistrer: 'Save',
+  Supprimer: 'Delete',
+  Réessayer: 'Try Again',
+  Fermer: 'Close',
+  Partager: 'Share',
   'Enregistrer dans Photos': 'Save to Photos',
   'Enregistrement en cours': 'Recording in Progress',
 
   // Connection and errors
   'Caméra non connectée': 'Camera Not Connected',
-  'Rejoignez le réseau WiFi de la caméra dans les Réglages du téléphone.': 'Join the camera’s Wi-Fi network in your phone’s Settings.',
+  'Rejoignez le réseau WiFi de la caméra dans les Réglages du téléphone.':
+    'Join the camera’s Wi-Fi network in your phone’s Settings.',
   'Si la connexion échoue, désactivez les données mobiles.': 'If the connection fails, turn off mobile data.',
   'Comment connecter la caméra': 'How to connect the camera',
-  'La caméra ne répond pas. Vérifiez qu’elle est allumée et que le téléphone est connecté à son WiFi.': 'The camera isn’t responding. Check that it’s on and that your phone is connected to its Wi-Fi.',
-  'Accès à Photos refusé. Autorisez-le dans Réglages > Caméra Casque.': 'Access to Photos denied. Allow it in Settings > Caméra Casque.',
+  'La caméra ne répond pas. Vérifiez qu’elle est allumée et que le téléphone est connecté à son WiFi.':
+    'The camera isn’t responding. Check that it’s on and that your phone is connected to its Wi-Fi.',
+  'Accès à Photos refusé. Autorisez-le dans Réglages > Caméra Casque.':
+    'Access to Photos denied. Allow it in Settings > Caméra Casque.',
   'Batterie faible': 'Low battery',
   'Carte SD pleine': 'SD card full',
   'Pas de carte SD': 'No SD card',
   'Erreur carte SD': 'SD card error',
-  'La caméra a refusé cette commande (n° {cmd}, code {code}).': 'The camera refused this command (no. {cmd}, code {code}).',
+  'La caméra a refusé cette commande (n° {cmd}, code {code}).':
+    'The camera refused this command (no. {cmd}, code {code}).',
   'La caméra a refusé cette commande ({cmd}).': 'The camera refused this command ({cmd}).',
-  'La caméra enregistre : arrêtez l’enregistrement pour accéder aux fichiers.': 'The camera is recording: stop the recording to access the files.',
+  'La caméra enregistre : arrêtez l’enregistrement pour accéder aux fichiers.':
+    'The camera is recording: stop the recording to access the files.',
   'La caméra n’a pas démarré l’enregistrement.': 'The camera didn’t start recording.',
   'La caméra n’a pas arrêté l’enregistrement.': 'The camera didn’t stop recording.',
   'La Cambox V4 ne prend pas de photos.': 'The Cambox V4 doesn’t take photos.',
@@ -78,9 +85,9 @@ export const EN: Record<string, string> = {
   'Aperçu désactivé': 'Preview off',
   'Aperçu indisponible': 'Preview unavailable',
   'Connexion au flux…': 'Connecting to the stream…',
-  'Aperçu': 'Preview',
-  'VIDÉO': 'VIDEO',
-  'PHOTO': 'PHOTO',
+  Aperçu: 'Preview',
+  VIDÉO: 'VIDEO',
+  PHOTO: 'PHOTO',
   'Arrêter l’enregistrement': 'Stop recording',
   'Enregistrer une vidéo': 'Record a video',
   'Prendre une photo': 'Take a photo',
@@ -90,11 +97,13 @@ export const EN: Record<string, string> = {
   'Photo impossible': 'Can’t Take Photo',
 
   // Gallery
-  'Arrêtez l’enregistrement dans l’onglet Caméra pour parcourir les fichiers.': 'Stop the recording in the Camera tab to browse the files.',
+  'Arrêtez l’enregistrement dans l’onglet Caméra pour parcourir les fichiers.':
+    'Stop the recording in the Camera tab to browse the files.',
   'Fichiers indisponibles': 'Files Unavailable',
   'Aucun fichier': 'No Files',
-  'Les vidéos et photos enregistrées sur la carte SD apparaîtront ici.': 'Videos and photos recorded on the SD card will appear here.',
-  'Sélectionner': 'Select',
+  'Les vidéos et photos enregistrées sur la carte SD apparaîtront ici.':
+    'Videos and photos recorded on the SD card will appear here.',
+  Sélectionner: 'Select',
   '{n} sélectionné': '{n} selected',
   '{n} sélectionnés': '{n} selected',
   'Quitter la sélection': 'Exit selection',
@@ -123,7 +132,7 @@ export const EN: Record<string, string> = {
   // Viewer
   'Téléchargement…': 'Downloading…',
   'Chargement…': 'Loading…',
-  'Télécharger': 'Download',
+  Télécharger: 'Download',
   'Enregistré dans Photos': 'Saved to Photos',
   'Échec du téléchargement : {error}': 'Download failed: {error}',
   'Échec du partage : {error}': 'Sharing failed: {error}',
@@ -145,38 +154,43 @@ export const EN: Record<string, string> = {
   'Valeur non valide': 'Invalid Value',
   'Utilisez {hint}': 'Use {hint}',
   'Impossible de modifier « {label} »': 'Can’t Change “{label}”',
-  'Arrêtez l’enregistrement dans l’onglet Caméra pour modifier les réglages.': 'Stop the recording in the Camera tab to change the settings.',
+  'Arrêtez l’enregistrement dans l’onglet Caméra pour modifier les réglages.':
+    'Stop the recording in the Camera tab to change the settings.',
   'Formater la carte SD ?': 'Format the SD Card?',
-  'Toutes les vidéos et photos de la carte seront effacées. Sur une V4, comptez plus de 2 minutes.': 'All videos and photos on the card will be erased. On a V4, this takes over 2 minutes.',
-  'Formater': 'Format',
+  'Toutes les vidéos et photos de la carte seront effacées. Sur une V4, comptez plus de 2 minutes.':
+    'All videos and photos on the card will be erased. On a V4, this takes over 2 minutes.',
+  Formater: 'Format',
   'Réinitialiser les paramètres ?': 'Reset Settings?',
-  'Tous les réglages de la caméra reviendront à leur valeur d’origine.': 'All camera settings will return to their original values.',
-  'Réinitialiser': 'Reset',
+  'Tous les réglages de la caméra reviendront à leur valeur d’origine.':
+    'All camera settings will return to their original values.',
+  Réinitialiser: 'Reset',
   'Éteindre la caméra ?': 'Turn Off the Camera?',
-  'Pour la rallumer, maintenez son bouton marche/arrêt 1 seconde.': 'To turn it back on, hold its power button for 1 second.',
-  'Éteindre': 'Turn Off',
-  'Informations': 'About',
-  'Batterie': 'Battery',
+  'Pour la rallumer, maintenez son bouton marche/arrêt 1 seconde.':
+    'To turn it back on, hold its power button for 1 second.',
+  Éteindre: 'Turn Off',
+  Informations: 'About',
+  Batterie: 'Battery',
   'Version du firmware': 'Firmware Version',
-  'Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.': 'After a change, restart the camera, then join the new network.',
+  'Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.':
+    'After a change, restart the camera, then join the new network.',
 
   // Camera settings (camera.ts, camera4.ts)
-  'Vidéo': 'Video',
-  'Photo': 'Photo',
-  'Image': 'Image',
-  'Système': 'System',
-  'WiFi': 'Wi-Fi',
+  Vidéo: 'Video',
+  Photo: 'Photo',
+  Image: 'Image',
+  Système: 'System',
+  WiFi: 'Wi-Fi',
   'Mode Pro': 'Pro Mode',
-  'Ergonomie': 'Behavior',
-  'Maintenance': 'Maintenance',
-  'Désactivé': 'Off',
-  'Activé': 'On',
-  'Moyen': 'Medium',
-  'Pleine': 'Full',
-  'Bonne': 'Good',
-  'Moyenne': 'Medium',
-  'Faible': 'Low',
-  'Vide': 'Empty',
+  Ergonomie: 'Behavior',
+  Maintenance: 'Maintenance',
+  Désactivé: 'Off',
+  Activé: 'On',
+  Moyen: 'Medium',
+  Pleine: 'Full',
+  Bonne: 'Good',
+  Moyenne: 'Medium',
+  Faible: 'Low',
+  Vide: 'Empty',
   'En charge': 'Charging',
   'Résolution vidéo': 'Video Resolution',
   'Durée des fichiers vidéo': 'Video File Length',
@@ -185,32 +199,32 @@ export const EN: Record<string, string> = {
   'Intervalle vidéo (timelapse)': 'Time-Lapse Interval',
   'Résolution photo': 'Photo Resolution',
   'Balance des blancs': 'White Balance',
-  'Rafale': 'Burst',
-  'Exposition': 'Exposure',
+  Rafale: 'Burst',
+  Exposition: 'Exposure',
   'Fréquence lumineuse': 'Anti-Flicker',
   'Extinction automatique': 'Auto Power Off',
   'Formater la carte SD': 'Format SD Card',
   'Réinitialiser les paramètres': 'Reset Settings',
   'Nom du WiFi': 'Wi-Fi Name',
   'Mot de passe WiFi': 'Wi-Fi Password',
-  'Jour': 'Day',
-  'Nuageux': 'Cloudy',
-  'Tungstène': 'Tungsten',
-  'Stabilisation': 'Stabilization',
-  'Son': 'Sound',
+  Jour: 'Day',
+  Nuageux: 'Cloudy',
+  Tungstène: 'Tungsten',
+  Stabilisation: 'Stabilization',
+  Son: 'Sound',
   'Image retournée': 'Upside Down',
   'Effet miroir': 'Mirror',
-  'Ensoleillé': 'Sunny',
-  'Ombragé': 'Shade',
+  Ensoleillé: 'Sunny',
+  Ombragé: 'Shade',
   'Lumière du jour': 'Daylight',
   'Soleil couchant': 'Sunset',
   'Couleurs chaleureuses': 'Warm Colors',
-  'Saturation': 'Saturation',
-  'Contraste': 'Contrast',
-  'Netteté': 'Sharpness',
-  'Grain': 'Grain',
+  Saturation: 'Saturation',
+  Contraste: 'Contrast',
+  Netteté: 'Sharpness',
+  Grain: 'Grain',
   'Enregistrement automatique': 'Auto Record',
-  'Voyants': 'Indicator Lights',
+  Voyants: 'Indicator Lights',
   'Nuit (atténués)': 'Night (dimmed)',
   'Restaurer les réglages d’usine': 'Restore Factory Settings',
   'Éteindre la caméra': 'Turn Off Camera',
@@ -225,7 +239,8 @@ export const EN: Record<string, string> = {
 
   // Help screen
   'D’après le manuel d’utilisation Cambox V3+ (réf. 232023).': 'Based on the Cambox V3+ user manual (ref. 232023).',
-  'D’après les notices Cambox V4, V4+ et V4 Pro (2022 et 2024).': 'Based on the Cambox V4, V4+ and V4 Pro manuals (2022 and 2024).',
+  'D’après les notices Cambox V4, V4+ et V4 Pro (2022 et 2024).':
+    'Based on the Cambox V4, V4+ and V4 Pro manuals (2022 and 2024).',
 };
 
 // Entries with placeholders, as anchored patterns: "{x} i/s" → /^(.+?) i\/s$/.

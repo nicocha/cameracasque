@@ -40,15 +40,17 @@ export function parseListing(html: string): CamFile[] {
     const s = row.match(/class="s">\s*([\d.]+)([KMG]?)/);
     const url = `${BASE}/data/${DIR}/${name}`;
     const isVideo = !/\.jpg$/i.test(name);
-    return [{
-      name,
-      path: `${DIR}/${name}`,
-      size: s ? Math.round(Number(s[1]) * (UNITS[s[2]] ?? 1)) : 0,
-      time: m ? `${m[1]}/${pad(MONTHS.indexOf(m[2]) + 1)}/${m[3]} ${m[4]}` : '',
-      url,
-      thumb: isVideo ? '' : url, // no thumbnail endpoint: media.ts extracts a frame
-      isVideo,
-    }];
+    return [
+      {
+        name,
+        path: `${DIR}/${name}`,
+        size: s ? Math.round(Number(s[1]) * (UNITS[s[2]] ?? 1)) : 0,
+        time: m ? `${m[1]}/${pad(MONTHS.indexOf(m[2]) + 1)}/${m[3]} ${m[4]}` : '',
+        url,
+        thumb: isVideo ? '' : url, // no thumbnail endpoint: media.ts extracts a frame
+        isVideo,
+      },
+    ];
   });
 }
 
@@ -63,7 +65,10 @@ async function fetchText(path: string, timeoutMs = 5000) {
 }
 
 // Slashes stay literal: the CGI doesn't decode %2F in delete_req_cgi?path=100CAMBX/X.MOV.
-const query = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%2F/g, '/')}`).join('&');
+const query = (o: Record<string, string>) =>
+  Object.entries(o)
+    .map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%2F/g, '/')}`)
+    .join('&');
 
 async function cgi(name: string, params?: Record<string, string>, timeoutMs?: number) {
   const text = await fetchText(`/cgi-bin/${name}${params ? `?${query(params)}` : ''}`, timeoutMs);
@@ -97,36 +102,91 @@ export function batteryV4(mv: number) {
 
 // Settings ids: local to this driver (3003/3004/3010 match V3+ so the screen's WiFi and format handling apply).
 const ID = {
-  video: 1, stabilization: 2, audio: 3, flip: 4, mirror: 5, whiteBalance: 6, exposure: 7, autoRecord: 8, dayNight: 9,
-  iso: 10, saturation: 11, contrast: 12, sharpness: 13, edge: 14, // Pro Mode (V4 Pro only)
-  ssid: 3003, password: 3004, format: 3010, reset: 3011, powerOff: 3020,
+  video: 1,
+  stabilization: 2,
+  audio: 3,
+  flip: 4,
+  mirror: 5,
+  whiteBalance: 6,
+  exposure: 7,
+  autoRecord: 8,
+  dayNight: 9,
+  iso: 10,
+  saturation: 11,
+  contrast: 12,
+  sharpness: 13,
+  edge: 14, // Pro Mode (V4 Pro only)
+  ssid: 3003,
+  password: 3004,
+  format: 3010,
+  reset: 3011,
+  powerOff: 3020,
 };
-const OFF_ON: Option[] = [{ value: 0, label: 'Désactivé' }, { value: 1, label: 'Activé' }];
+const OFF_ON: Option[] = [
+  { value: 0, label: 'Désactivé' },
+  { value: 1, label: 'Activé' },
+];
 const RES = ['4K', '1080p', '720p'];
 const FPS: Record<number, string> = { 1: '120', 2: '60', 5: '30' }; // video_cfg framerate codes
 // Resolution and frame rate in one picker, like the V3+: value = resolution * 10 + framerate code.
-const combo = (value: number): Option => ({ value, label: `${RES[Math.floor(value / 10)] ?? '?'} ${FPS[value % 10] ?? '?'} i/s` });
+const combo = (value: number): Option => ({
+  value,
+  label: `${RES[Math.floor(value / 10)] ?? '?'} ${FPS[value % 10] ?? '?'} i/s`,
+});
 // Names from the V4 manuals, in the camera's order (0–10).
-const WHITE_BALANCE = ['Auto', 'Ensoleillé', 'Ombragé', 'Nuageux', 'Lumière du jour', 'Fluorescent 1', 'Fluorescent 2', 'Fluorescent 3', 'Incandescent', 'Soleil couchant', 'Couleurs chaleureuses'];
+const WHITE_BALANCE = [
+  'Auto',
+  'Ensoleillé',
+  'Ombragé',
+  'Nuageux',
+  'Lumière du jour',
+  'Fluorescent 1',
+  'Fluorescent 2',
+  'Fluorescent 3',
+  'Incandescent',
+  'Soleil couchant',
+  'Couleurs chaleureuses',
+];
 const ISO = ['Auto', '100', '200', '400', '800', '1600', '3200', '6400'];
 // Numeric scale with the factory value marked, as in the manuals ("10*").
-const scale = (max: number, def: number): Option[] => Array.from({ length: max + 1 }, (_, value) => ({ value, label: value === def ? `${value} (par défaut)` : String(value) }));
+const scale = (max: number, def: number): Option[] =>
+  Array.from({ length: max + 1 }, (_, value) => ({
+    value,
+    label: value === def ? `${value} (par défaut)` : String(value),
+  }));
 // Factory values, from the manuals and the original app's reset requests.
 const DEFAULTS: Record<'video_cfg_cgi' | 'image_cfg_cgi', Record<string, string>> = {
   video_cfg_cgi: { resolution: '1', framerate: '5', stabilization: '1', audio: '1', flip: '0', mirror: '0' },
-  image_cfg_cgi: { iso: '0', saturation: '12', contrast: '4', white_balance: '0', exposure_compensation: '10', sharpness: '12', edge_strength: '12' },
+  image_cfg_cgi: {
+    iso: '0',
+    saturation: '12',
+    contrast: '4',
+    white_balance: '0',
+    exposure_compensation: '10',
+    sharpness: '12',
+    edge_strength: '12',
+  },
 };
-const LEDS_DEFAULT = { status_brightness_day: '28', battery_brightness_day: '70', wifi_brightness_day: '28', status_brightness_night: '14', battery_brightness_night: '42', wifi_brightness_night: '14' };
+const LEDS_DEFAULT = {
+  status_brightness_day: '28',
+  battery_brightness_day: '70',
+  wifi_brightness_day: '28',
+  status_brightness_night: '14',
+  battery_brightness_night: '42',
+  wifi_brightness_night: '14',
+};
 
 const toInt = (s?: string) => (s === undefined || s === '' ? undefined : Number(s));
 
 // The camera ignores "record on" in preview mode, and for a while after leaving it (the original app waits 6 s).
 // It froze (reset needed) when it left preview mode with the player still connected, or served files while streaming:
 // the screens unmount the player first, then this waits for it to hang up.
-const recordingNow = async () => (await cgi('record_req_cgi', { action: 'get' }).catch(() => ({} as Record<string, string>))).onoff === 'on';
+const recordingNow = async () =>
+  (await cgi('record_req_cgi', { action: 'get' }).catch(() => ({}) as Record<string, string>)).onoff === 'on';
 // It froze when files were read or deleted during a recording, whatever the app believed.
 async function notRecording() {
-  if (await recordingNow()) throw new Error('La caméra enregistre : arrêtez l’enregistrement pour accéder aux fichiers.');
+  if (await recordingNow())
+    throw new Error('La caméra enregistre : arrêtez l’enregistrement pour accéder aux fichiers.');
 }
 
 // The set can answer NOK, and the old state can be read for a moment, while the camera does switch:
@@ -150,16 +210,27 @@ async function leavePreview() {
 
 export const v4: Driver = {
   name: 'Cambox V4',
-  heartbeat: () => fetchText('/cgi-bin/model_req_cgi', 3000).then((t) => t.includes('model='), () => false),
+  heartbeat: () =>
+    fetchText('/cgi-bin/model_req_cgi', 3000).then(
+      (t) => t.includes('model='),
+      () => false,
+    ),
   connect: async () => {
     const d = new Date();
     cgi('sync_date_req_cgi', {
-      year: String(d.getFullYear()).slice(2), month: pad(d.getMonth() + 1), day: pad(d.getDate()),
-      hour: pad(d.getHours()), minute: pad(d.getMinutes()), second: pad(d.getSeconds()),
+      year: String(d.getFullYear()).slice(2),
+      month: pad(d.getMonth() + 1),
+      day: pad(d.getDate()),
+      hour: pad(d.getHours()),
+      minute: pad(d.getMinutes()),
+      second: pad(d.getSeconds()),
     }).catch(() => {});
-    const info = await cgi('model_req_cgi').catch(() => ({} as Record<string, string>));
+    const info = await cgi('model_req_cgi').catch(() => ({}) as Record<string, string>);
     if (info.model) [model, version] = [info.model, info.version ?? ''];
-    const battery = await cgi('battery_req_cgi').then((b) => batteryV4(Number(Object.values(b)[0])), () => '—');
+    const battery = await cgi('battery_req_cgi').then(
+      (b) => batteryV4(Number(Object.values(b)[0])),
+      () => '—',
+    );
     return { model: [model || 'cbv4', version], battery, menu: {} };
   },
   isRecording: async () => (await cgi('record_req_cgi', { action: 'get' })).onoff === 'on', // a failed read keeps the last state
@@ -180,7 +251,9 @@ export const v4: Driver = {
     await setRecord(true);
   },
   stopRecording: () => setRecord(false),
-  snapshot: async () => { throw new Error('La Cambox V4 ne prend pas de photos.'); },
+  snapshot: async () => {
+    throw new Error('La Cambox V4 ne prend pas de photos.');
+  },
   files: async () => {
     await notRecording();
     await leavePreview(); // the original app only shows its gallery with the preview off
@@ -192,9 +265,10 @@ export const v4: Driver = {
   },
   values: async () => {
     const v = await read('video_cfg_cgi');
-    const img = await read('image_cfg_cgi').catch(() => ({} as Record<string, string>));
+    const img = await read('image_cfg_cgi').catch(() => ({}) as Record<string, string>);
     const gen = await read('general_cfg_cgi');
-    const res = toInt(v.resolution), fps = toInt(v.framerate);
+    const res = toInt(v.resolution),
+      fps = toInt(v.framerate);
     const vals: Record<number, number | undefined> = {
       [ID.video]: res !== undefined && fps !== undefined ? res * 10 + fps : undefined,
       [ID.stabilization]: toInt(v.stabilization) && 1,
@@ -216,33 +290,55 @@ export const v4: Driver = {
   apply: async (id, { par = 0, str = '' }) => {
     const s = String(par);
     switch (id) {
-      case ID.video: return write('video_cfg_cgi', { resolution: String(Math.floor(par / 10)), framerate: String(par % 10) });
-      case ID.stabilization: return write('video_cfg_cgi', { stabilization: par ? (oldFirmware(version) ? '2' : '1') : '0' });
-      case ID.audio: return write('video_cfg_cgi', { audio: s });
-      case ID.flip: return write('video_cfg_cgi', { flip: s });
-      case ID.mirror: return write('video_cfg_cgi', { mirror: s });
-      case ID.whiteBalance: return write('image_cfg_cgi', { white_balance: s });
-      case ID.exposure: return write('image_cfg_cgi', { exposure_compensation: s });
-      case ID.autoRecord: return write('general_cfg_cgi', { auto_record: s });
-      case ID.dayNight: return write('general_cfg_cgi', { day_night: s });
-      case ID.iso: return write('image_cfg_cgi', { iso: s });
-      case ID.saturation: return write('image_cfg_cgi', { saturation: s });
-      case ID.contrast: return write('image_cfg_cgi', { contrast: s });
-      case ID.sharpness: return write('image_cfg_cgi', { sharpness: s });
-      case ID.edge: return write('image_cfg_cgi', { edge_strength: s });
+      case ID.video:
+        return write('video_cfg_cgi', { resolution: String(Math.floor(par / 10)), framerate: String(par % 10) });
+      case ID.stabilization:
+        return write('video_cfg_cgi', { stabilization: par ? (oldFirmware(version) ? '2' : '1') : '0' });
+      case ID.audio:
+        return write('video_cfg_cgi', { audio: s });
+      case ID.flip:
+        return write('video_cfg_cgi', { flip: s });
+      case ID.mirror:
+        return write('video_cfg_cgi', { mirror: s });
+      case ID.whiteBalance:
+        return write('image_cfg_cgi', { white_balance: s });
+      case ID.exposure:
+        return write('image_cfg_cgi', { exposure_compensation: s });
+      case ID.autoRecord:
+        return write('general_cfg_cgi', { auto_record: s });
+      case ID.dayNight:
+        return write('general_cfg_cgi', { day_night: s });
+      case ID.iso:
+        return write('image_cfg_cgi', { iso: s });
+      case ID.saturation:
+        return write('image_cfg_cgi', { saturation: s });
+      case ID.contrast:
+        return write('image_cfg_cgi', { contrast: s });
+      case ID.sharpness:
+        return write('image_cfg_cgi', { sharpness: s });
+      case ID.edge:
+        return write('image_cfg_cgi', { edge_strength: s });
       case ID.reset:
         // Not the WiFi name and password: the phone would lose the camera.
         await write('video_cfg_cgi', DEFAULTS.video_cfg_cgi);
         await write('image_cfg_cgi', DEFAULTS.image_cfg_cgi);
-        await write('general_cfg_cgi', { file_duration: '5', auto_record: '1', memory_threshold: '95', day_night: '0' });
+        await write('general_cfg_cgi', {
+          file_duration: '5',
+          auto_record: '1',
+          memory_threshold: '95',
+          day_night: '0',
+        });
         return cgi('leds_cfg_cgi', { action: 'set', ...LEDS_DEFAULT });
       case ID.powerOff:
         // Sent from preview mode, the camera stayed half off (red LED lit, no answer): leave it first, as for recording.
         await leavePreview().catch(() => {});
         return cgi('poweroff_req_cgi').catch(() => {}); // the camera may drop the connection before answering
-      case ID.ssid: return write('network_cfg_cgi', { ssid: str });
-      case ID.password: return write('network_cfg_cgi', { password: str });
-      case ID.format: return cgi('format_req_cgi', undefined, 300_000); // measured: over 2 min on a 64 GB card
+      case ID.ssid:
+        return write('network_cfg_cgi', { ssid: str });
+      case ID.password:
+        return write('network_cfg_cgi', { password: str });
+      case ID.format:
+        return cgi('format_req_cgi', undefined, 300_000); // measured: over 2 min on a 64 GB card
     }
   },
   wifi: async () => {
@@ -252,7 +348,7 @@ export const v4: Driver = {
   },
   sections: ([model]) => sectionsV4(model ?? '', groups.video_cfg_cgi),
   firmware: ([, v]) => v || '—',
-  label: ([m]) => ({ cbv4plus: 'Cambox V4+', cbv4pro: 'Cambox V4 Pro' } as Record<string, string>)[m] ?? 'Cambox V4',
+  label: ([m]) => (({ cbv4plus: 'Cambox V4+', cbv4pro: 'Cambox V4 Pro' }) as Record<string, string>)[m] ?? 'Cambox V4',
 };
 
 export function sectionsV4(model: string, video?: Record<string, string>): Section[] {
@@ -274,33 +370,51 @@ export function sectionsV4(model: string, video?: Record<string, string>): Secti
     {
       title: 'Image',
       items: [
-        { cmd: ID.whiteBalance, label: 'Balance des blancs', options: WHITE_BALANCE.map((label, value) => ({ value, label })) },
+        {
+          cmd: ID.whiteBalance,
+          label: 'Balance des blancs',
+          options: WHITE_BALANCE.map((label, value) => ({ value, label })),
+        },
         { cmd: ID.exposure, label: 'Exposition', options: scale(18, 10) },
       ],
     },
     // "Pro Mode": the manuals reserve it for the V4 Pro.
     ...(model === 'cbv4pro'
-      ? [{
-          title: 'Mode Pro',
-          items: [
-            { cmd: ID.iso, label: 'ISO', options: ISO.map((label, value) => ({ value, label: value ? `ISO ${label}` : label })) },
-            { cmd: ID.saturation, label: 'Saturation', options: scale(18, 12) },
-            { cmd: ID.contrast, label: 'Contraste', options: scale(10, 4) },
-            { cmd: ID.sharpness, label: 'Netteté', options: scale(14, 12) },
-            { cmd: ID.edge, label: 'Grain', options: scale(14, 12) },
-          ],
-        }]
+      ? [
+          {
+            title: 'Mode Pro',
+            items: [
+              {
+                cmd: ID.iso,
+                label: 'ISO',
+                options: ISO.map((label, value) => ({ value, label: value ? `ISO ${label}` : label })),
+              },
+              { cmd: ID.saturation, label: 'Saturation', options: scale(18, 12) },
+              { cmd: ID.contrast, label: 'Contraste', options: scale(10, 4) },
+              { cmd: ID.sharpness, label: 'Netteté', options: scale(14, 12) },
+              { cmd: ID.edge, label: 'Grain', options: scale(14, 12) },
+            ],
+          },
+        ]
       : []),
     {
       title: 'Ergonomie',
       items: [
         { cmd: ID.autoRecord, label: 'Enregistrement automatique', options: OFF_ON },
-        { cmd: ID.dayNight, label: 'Voyants', options: [{ value: 0, label: 'Jour' }, { value: 1, label: 'Nuit (atténués)' }] },
+        {
+          cmd: ID.dayNight,
+          label: 'Voyants',
+          options: [
+            { value: 0, label: 'Jour' },
+            { value: 1, label: 'Nuit (atténués)' },
+          ],
+        },
       ],
     },
     {
       title: 'WiFi',
-      footer: 'La caméra complète ce nom avec son modèle et un identifiant, par exemple CAMBOX-V4Pro-853c5d. Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.',
+      footer:
+        'La caméra complète ce nom avec son modèle et un identifiant, par exemple CAMBOX-V4Pro-853c5d. Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.',
       items: [
         { cmd: ID.ssid, label: 'Nom du WiFi', action: 'ssid' },
         { cmd: ID.password, label: 'Mot de passe WiFi', action: 'password', max: 12 },

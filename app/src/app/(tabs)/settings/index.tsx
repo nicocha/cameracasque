@@ -5,19 +5,45 @@ import { setStatusBarStyle } from 'expo-status-bar';
 import SettingsForm from '../../../components/SettingsForm';
 import { dedupe, Section, Setting, validPassword, validSsid } from '../../../camera';
 import { t } from '../../../i18n';
-import { chooseLanguage, errMsg, LangChoice, languageChoice, NotConnected, Unavailable, useCamera, useColors, useLang } from '../../../shared';
+import {
+  chooseLanguage,
+  errMsg,
+  LangChoice,
+  languageChoice,
+  NotConnected,
+  Unavailable,
+  useCamera,
+  useColors,
+  useLang,
+} from '../../../shared';
 
 const hint = (it: { action: string; max?: number }) =>
-  it.action === 'ssid' ? t('1 à 25 lettres, chiffres, « _ » ou « - ».') : it.max ? t('8 à {max} lettres ou chiffres.', { max: it.max }) : t('8 lettres ou chiffres exactement.');
+  it.action === 'ssid'
+    ? t('1 à 25 lettres, chiffres, « _ » ou « - ».')
+    : it.max
+      ? t('8 à {max} lettres ou chiffres.', { max: it.max })
+      : t('8 lettres ou chiffres exactement.');
 // Confirmation texts of the destructive actions: title, message, button (French, translated where shown).
 const CONFIRM: Record<number, [string, string, string]> = {
-  3010: ['Formater la carte SD ?', 'Toutes les vidéos et photos de la carte seront effacées. Sur une V4, comptez plus de 2 minutes.', 'Formater'],
-  3011: ['Réinitialiser les paramètres ?', 'Tous les réglages de la caméra reviendront à leur valeur d’origine.', 'Réinitialiser'],
+  3010: [
+    'Formater la carte SD ?',
+    'Toutes les vidéos et photos de la carte seront effacées. Sur une V4, comptez plus de 2 minutes.',
+    'Formater',
+  ],
+  3011: [
+    'Réinitialiser les paramètres ?',
+    'Tous les réglages de la caméra reviendront à leur valeur d’origine.',
+    'Réinitialiser',
+  ],
   3020: ['Éteindre la caméra ?', 'Pour la rallumer, maintenez son bouton marche/arrêt 1 seconde.', 'Éteindre'],
 };
 
 // Language names stay in their own language, as in the system settings.
-const LANGUAGES: [LangChoice, string][] = [['auto', 'Automatique'], ['fr', 'Français'], ['en', 'English']];
+const LANGUAGES: [LangChoice, string][] = [
+  ['auto', 'Automatique'],
+  ['fr', 'Français'],
+  ['en', 'English'],
+];
 
 // Shown in every state, so help and the language are reachable while the camera is off.
 function HeaderButtons() {
@@ -25,30 +51,58 @@ function HeaderButtons() {
   const open = () => router.push('/settings/help');
   const c = useColors();
   const [choice, setChoice] = useState(languageChoice);
-  const pick = (l: LangChoice) => { setChoice(l); chooseLanguage(l); };
+  const pick = (l: LangChoice) => {
+    setChoice(l);
+    chooseLanguage(l);
+  };
   if (Platform.OS === 'ios')
     return (
       <Stack.Toolbar placement="right">
         <Stack.Toolbar.Menu icon="globe" accessibilityLabel={t('Langue')}>
-          <Stack.Toolbar.MenuAction isOn={choice === 'auto'} onPress={() => pick('auto')}>{t('Automatique')}</Stack.Toolbar.MenuAction>
-          <Stack.Toolbar.MenuAction isOn={choice === 'fr'} onPress={() => pick('fr')}>Français</Stack.Toolbar.MenuAction>
-          <Stack.Toolbar.MenuAction isOn={choice === 'en'} onPress={() => pick('en')}>English</Stack.Toolbar.MenuAction>
+          <Stack.Toolbar.MenuAction isOn={choice === 'auto'} onPress={() => pick('auto')}>
+            {t('Automatique')}
+          </Stack.Toolbar.MenuAction>
+          <Stack.Toolbar.MenuAction isOn={choice === 'fr'} onPress={() => pick('fr')}>
+            Français
+          </Stack.Toolbar.MenuAction>
+          <Stack.Toolbar.MenuAction isOn={choice === 'en'} onPress={() => pick('en')}>
+            English
+          </Stack.Toolbar.MenuAction>
         </Stack.Toolbar.Menu>
         <Stack.Toolbar.Button icon="questionmark.circle" onPress={open} accessibilityLabel={t('Aide')} />
       </Stack.Toolbar>
     );
   // Android: a dialog with the three choices as its buttons, the current one checked.
   const chooseOnAndroid = () =>
-    Alert.alert(t('Langue'), undefined, LANGUAGES.map(([l, label]) => ({ text: `${choice === l ? '✓ ' : ''}${t(label)}`, onPress: () => pick(l) })), { cancelable: true });
+    Alert.alert(
+      t('Langue'),
+      undefined,
+      LANGUAGES.map(([l, label]) => ({ text: `${choice === l ? '✓ ' : ''}${t(label)}`, onPress: () => pick(l) })),
+      { cancelable: true },
+    );
   const link = (label: string, onPress: () => void) => (
-    <Pressable onPress={onPress} hitSlop={12} accessibilityRole="button"><RNText style={{ color: c.tint, fontSize: 16 }}>{label}</RNText></Pressable>
+    <Pressable onPress={onPress} hitSlop={12} accessibilityRole="button">
+      <RNText style={{ color: c.tint, fontSize: 16 }}>{label}</RNText>
+    </Pressable>
   );
-  return <Stack.Screen options={{ headerRight: () => <View style={{ flexDirection: 'row', gap: 20 }}>{link(t('Langue'), chooseOnAndroid)}{link(t('Aide'), open)}</View> }} />;
+  return (
+    <Stack.Screen
+      options={{
+        headerRight: () => (
+          <View style={{ flexDirection: 'row', gap: 20 }}>
+            {link(t('Langue'), chooseOnAndroid)}
+            {link(t('Aide'), open)}
+          </View>
+        ),
+      }}
+    />
+  );
 }
 
 // Hide pickers the firmware doesn't report in cmd 3014 (once it has answered).
 const visible = (sections: Section[], values: Record<string, number>) =>
-  Object.keys(values).length === 0 ? sections
+  Object.keys(values).length === 0
+    ? sections
     : sections.map((sec) => ({
         ...sec,
         items: sec.items
@@ -69,18 +123,48 @@ export default function SettingsScreen() {
 
   const refresh = useCallback(() => {
     // Sequential: the camera's HTTP server copes badly with parallel requests.
-    return driver.values().then(setValues, () => {}).then(() => driver.wifi().then(setWifi, () => {}));
+    return driver
+      .values()
+      .then(setValues, () => {})
+      .then(() => driver.wifi().then(setWifi, () => {}));
   }, [driver]);
-  useFocusEffect(useCallback(() => {
-    setStatusBarStyle('auto');
-    if (online) refresh();
-  }, [online, refresh]));
+  useFocusEffect(
+    useCallback(() => {
+      setStatusBarStyle('auto');
+      if (online) refresh();
+    }, [online, refresh]),
+  );
 
   // No title without a camera; no bar at all on Android, so the message sits level with the Camera tab's.
-  const header = <Stack.Screen options={{ title: online ? t('Réglages') : '', headerLargeTitleEnabled: !!online, headerShown: !!online || Platform.OS === 'ios' }} />;
-  if (!online) return <>{header}<HeaderButtons /><NotConnected /></>;
+  const header = (
+    <Stack.Screen
+      options={{
+        title: online ? t('Réglages') : '',
+        headerLargeTitleEnabled: !!online,
+        headerShown: !!online || Platform.OS === 'ios',
+      }}
+    />
+  );
+  if (!online)
+    return (
+      <>
+        {header}
+        <HeaderButtons />
+        <NotConnected />
+      </>
+    );
   if (recording)
-    return <>{header}<HeaderButtons /><Unavailable symbol={{ ios: 'record.circle', android: 'fiber_manual_record' }} title={t('Enregistrement en cours')} message={t('Arrêtez l’enregistrement dans l’onglet Caméra pour modifier les réglages.')} /></>;
+    return (
+      <>
+        {header}
+        <HeaderButtons />
+        <Unavailable
+          symbol={{ ios: 'record.circle', android: 'fiber_manual_record' }}
+          title={t('Enregistrement en cours')}
+          message={t('Arrêtez l’enregistrement dans l’onglet Caméra pour modifier les réglages.')}
+        />
+      </>
+    );
 
   const apply = async (it: Setting, opts: { par?: number; str?: string }) => {
     if (opts.par !== undefined) setValues((v) => ({ ...v, [it.cmd]: opts.par! })); // optimistic
@@ -102,12 +186,21 @@ export default function SettingsScreen() {
   const onAction = (it: TextSetting) => {
     if (it.action === 'confirm') {
       const [title, message, button] = CONFIRM[it.cmd] ?? CONFIRM[3011];
-      return Alert.alert(t(title), t(message), [{ text: t('Annuler'), style: 'cancel' }, { text: t(button), style: 'destructive', onPress: () => apply(it, { par: 1 }) }]);
+      return Alert.alert(t(title), t(message), [
+        { text: t('Annuler'), style: 'cancel' },
+        { text: t(button), style: 'destructive', onPress: () => apply(it, { par: 1 }) },
+      ]);
     }
     if (Platform.OS === 'ios')
-      return Alert.prompt(t(it.label), hint(it),
-        [{ text: t('Annuler'), style: 'cancel' }, { text: t('Enregistrer'), onPress: (v?: string) => submitText(it, v ?? '') }],
-        it.action === 'password' ? 'secure-text' : 'plain-text');
+      return Alert.prompt(
+        t(it.label),
+        hint(it),
+        [
+          { text: t('Annuler'), style: 'cancel' },
+          { text: t('Enregistrer'), onPress: (v?: string) => submitText(it, v ?? '') },
+        ],
+        it.action === 'password' ? 'secure-text' : 'plain-text',
+      );
     setText('');
     setEditing(it);
   };
@@ -143,8 +236,12 @@ export default function SettingsScreen() {
               maxLength={editing?.action === 'password' ? (editing.max ?? 8) : 25}
             />
             <View style={s.dialogButtons}>
-              <Pressable onPress={() => setEditing(null)} style={s.dialogBtn}><RNText style={{ color: c.tint, fontSize: 16 }}>{t('Annuler')}</RNText></Pressable>
-              <Pressable onPress={() => editing && submitText(editing, text)} style={s.dialogBtn}><RNText style={{ color: c.tint, fontSize: 16, fontWeight: '600' }}>{t('Enregistrer')}</RNText></Pressable>
+              <Pressable onPress={() => setEditing(null)} style={s.dialogBtn}>
+                <RNText style={{ color: c.tint, fontSize: 16 }}>{t('Annuler')}</RNText>
+              </Pressable>
+              <Pressable onPress={() => editing && submitText(editing, text)} style={s.dialogBtn}>
+                <RNText style={{ color: c.tint, fontSize: 16, fontWeight: '600' }}>{t('Enregistrer')}</RNText>
+              </Pressable>
             </View>
           </View>
         </View>
