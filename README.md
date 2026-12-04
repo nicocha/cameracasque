@@ -12,7 +12,8 @@
 <p align="center">
   <a href="https://cameracasque.fr/">Site</a> ·
   <a href="https://cameracasque.fr/#installer">Installer</a> ·
-  <a href="https://github.com/nicocha/cameracasque/issues">Signaler un problème</a>
+  <a href="https://github.com/nicocha/cameracasque/issues">Signaler un problème</a> ·
+  <a href="README.en.md">English</a>
 </p>
 
 <p align="center">

@@ -1,5 +1,7 @@
 # Caméra Casque — doc développeur
 
+[English](README.en.md)
+
 L'application Expo / React Native (iOS + Android). Présentation du projet, installation et licence :
 [README à la racine](../README.md).
 
