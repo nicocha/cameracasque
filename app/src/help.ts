@@ -9,6 +9,20 @@ export type HelpTopic = {
   note?: string; // the manual's ⚠ boxes
 };
 
+// Not from the manuals: this app's own feature, added after each model's topics on the help screen.
+export const HELP_SHORTCUTS: HelpTopic = {
+  title: 'Raccourcis et Siri',
+  symbol: { ios: 'square.2.layers.3d', android: 'shortcut' },
+  body: [
+    'Pour enregistrer sans regarder l’écran, créez un raccourci dans l’app Raccourcis avec l’action « Ouvrir les URL » et l’une de ces adresses :',
+    '• cambox://do/record : démarrer l’enregistrement vidéo',
+    '• cambox://do/stop : arrêter l’enregistrement',
+    '• cambox://do/photo : prendre une photo',
+    'Lancez ensuite le raccourci avec Siri (son nom), le bouton Action, ou en touchant deux fois le dos de l’iPhone (Accessibilité > Toucher > Toucher le dos). L’app s’ouvre, attend la caméra puis agit.',
+  ],
+  note: 'Le téléphone doit être connecté au WiFi de la caméra.',
+};
+
 export const HELP_V3: HelpTopic[] = [
   {
     title: 'Votre Cambox',

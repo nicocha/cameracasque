@@ -21,6 +21,7 @@ export default function Layout() {
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="view" options={{ presentation: 'fullScreenModal', headerLargeTitleEnabled: false }} />
+          <Stack.Screen name="do/[action]" options={{ headerShown: false, animation: 'none' }} />
         </Stack>
       </CameraProvider>
     </ThemeProvider>

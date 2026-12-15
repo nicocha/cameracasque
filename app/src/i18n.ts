@@ -174,6 +174,9 @@ export const EN: Record<string, string> = {
   'Rejoindre le WiFi de la caméra': 'Join the Camera’s WiFi',
   'Connexion…': 'Connecting…',
   'Connexion impossible': 'Couldn’t Connect',
+  'Arrêt de l’enregistrement…': 'Stopping recording…',
+  'Prise de la photo…': 'Taking photo…',
+  'Action impossible': 'Couldn’t Complete Action',
   // Galerie filter
   Tout: 'All',
   Vidéos: 'Videos',

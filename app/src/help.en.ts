@@ -1,6 +1,19 @@
 // English version of help.ts: same topics, same order, same symbols.
 import type { HelpTopic } from './help';
 
+export const HELP_SHORTCUTS_EN: HelpTopic = {
+  title: 'Shortcuts and Siri',
+  symbol: { ios: 'square.2.layers.3d', android: 'shortcut' },
+  body: [
+    'To record without looking at the screen, create a shortcut in the Shortcuts app with the “Open URLs” action and one of these addresses:',
+    '• cambox://do/record: start recording video',
+    '• cambox://do/stop: stop recording',
+    '• cambox://do/photo: take a photo',
+    'Then run the shortcut with Siri (its name), the Action button, or by double-tapping the back of the iPhone (Accessibility > Touch > Back Tap). The app opens, waits for the camera, then acts.',
+  ],
+  note: 'The phone must be connected to the camera’s WiFi.',
+};
+
 export const HELP_V3_EN: HelpTopic[] = [
   {
     title: 'Your Cambox',

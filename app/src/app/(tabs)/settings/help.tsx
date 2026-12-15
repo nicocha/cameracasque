@@ -4,8 +4,8 @@ import { Host, Picker, Text as SwiftText } from '@expo/ui/swift-ui';
 import { pickerStyle, tag } from '@expo/ui/swift-ui/modifiers';
 import { Stack } from 'expo-router';
 import { SymbolView, SymbolViewProps } from 'expo-symbols';
-import { HELP_V3, HELP_V4 } from '../../../help';
-import { HELP_V3_EN, HELP_V4_EN } from '../../../help.en';
+import { HELP_SHORTCUTS, HELP_V3, HELP_V4 } from '../../../help';
+import { HELP_SHORTCUTS_EN, HELP_V3_EN, HELP_V4_EN } from '../../../help.en';
 import { t } from '../../../i18n';
 import { v4 } from '../../../camera4';
 import { appVersion, sideBarWidth, useCamera, useColors, useLang } from '../../../shared';
@@ -17,13 +17,13 @@ const MODELS = [
   {
     key: 'v3',
     label: 'Cambox V3+',
-    topics: { fr: HELP_V3, en: HELP_V3_EN },
+    topics: { fr: [...HELP_V3, HELP_SHORTCUTS], en: [...HELP_V3_EN, HELP_SHORTCUTS_EN] },
     source: 'D’après le manuel d’utilisation Cambox V3+ (réf. 232023).',
   },
   {
     key: 'v4',
     label: 'Cambox V4',
-    topics: { fr: HELP_V4, en: HELP_V4_EN },
+    topics: { fr: [...HELP_V4, HELP_SHORTCUTS], en: [...HELP_V4_EN, HELP_SHORTCUTS_EN] },
     source: 'D’après les notices Cambox V4, V4+ et V4 Pro (2022 et 2024).',
   },
 ] as const;
