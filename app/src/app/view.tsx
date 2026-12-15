@@ -19,7 +19,17 @@ import * as Haptics from 'expo-haptics';
 import { useEventListener } from 'expo';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { CamFile, formatCamTime } from '../camera';
-import { browsing, cachedThumb, setBrowsing, DENIED_MSG, photosAllowed, saveToPhotos, share } from '../media';
+import {
+  browsing,
+  cachedThumb,
+  canClip,
+  setBrowsing,
+  DENIED_MSG,
+  photosAllowed,
+  saveToPhotos,
+  share,
+  shareClip,
+} from '../media';
 import { locale, t } from '../i18n';
 import { errMsg, sideBarWidth, useCamera, useLang } from '../shared';
 
@@ -39,7 +49,15 @@ const mo = (bytes: number) => t('{n} Mo', { n: (bytes / 1e6).toLocaleString(loca
 // controls dead). Closing the phone can also fail the stream (crossed-out play icon). So each display gets a fresh
 // view of the same player; a pause from the switch resumes, a failed stream reloads where it was.
 const SWITCH_MS = 3000; // a pause or failure this close to a display switch comes from the switch
-function Video({ url, onDuration }: { url: string; onDuration: (ms: number) => void }) {
+function Video({
+  url,
+  onDuration,
+  onTime,
+}: {
+  url: string;
+  onDuration: (ms: number) => void;
+  onTime: (s: number) => void;
+}) {
   const player = useVideoPlayer(url, (p) => {
     p.timeUpdateEventInterval = 1;
     p.play();
@@ -66,6 +84,7 @@ function Video({ url, onDuration }: { url: string; onDuration: (ms: number) => v
   useEventListener(player, 'sourceLoad', (e) => e.duration > 0 && onDuration(e.duration * 1000));
   useEventListener(player, 'timeUpdate', ({ currentTime }) => {
     if (currentTime > 0) at.current.time = currentTime;
+    onTime(currentTime);
   });
   useEventListener(player, 'playingChange', ({ isPlaying }) => {
     const a = at.current;
@@ -125,6 +144,7 @@ export default function ViewerScreen() {
   // The camera's file list has no duration: VLC reports it once a video loads; kept per file.
   const [durations, setDurations] = useState<Record<string, number>>({});
   const list = useRef<FlatList<CamFile>>(null);
+  const pos = useRef(0); // playback position of the current video, in s: where a shared clip starts
   // The window resizes (iPhone Duo opened or closed, rotation): pages get the new width, but the scroll offset
   // keeps the old one and lands between two pages, so snap back to the current page.
   useEffect(() => {
@@ -142,6 +162,7 @@ export default function ViewerScreen() {
     if (i === index) return;
     setIndex(i);
     setStatus(null);
+    pos.current = 0;
   };
 
   const save = async () => {
@@ -171,6 +192,36 @@ export default function ViewerScreen() {
       setSaving(false);
     }
   };
+
+  // A clip from where the video is: a 10-min file is too heavy to send, the moment worth sharing is short.
+  const CLIPS = [30, 60];
+  const clipLabel = (sec: number) =>
+    t(sec < 60 ? 'Partager {n} s à partir d’ici' : 'Partager {n} min à partir d’ici', { n: sec < 60 ? sec : sec / 60 });
+  const clipMenu = f.isVideo && canClip;
+  const shareExtract = async (sec: number) => {
+    setSaving(true);
+    setStatus(t('Téléchargement…'));
+    try {
+      await shareClip(f, Math.floor(pos.current), sec, () => setStatus(t('Découpage…')));
+      setStatus(null);
+    } catch (e) {
+      setStatus(t('Échec du partage : {error}', { error: errMsg(e) }));
+    } finally {
+      setSaving(false);
+    }
+  };
+  const chooseShare = () =>
+    clipMenu
+      ? Alert.alert(
+          t('Partager'),
+          undefined,
+          [
+            { text: t('Vidéo entière'), onPress: shareFile },
+            ...CLIPS.map((sec) => ({ text: clipLabel(sec), onPress: () => shareExtract(sec) })),
+          ],
+          { cancelable: true },
+        )
+      : shareFile();
 
   // Stay in the viewer on the next item (the previous one if it was the last), like Photos.
   const remove = () =>
@@ -232,12 +283,29 @@ export default function ViewerScreen() {
           </Stack.Toolbar>
           {/* iOS: native bottom toolbar. Delete confirms through a native menu, like Photos. */}
           <Stack.Toolbar placement="bottom" tintColor={V.label}>
+            {/* Both stay mounted and toggle `hidden`: the native toolbar doesn't pick up swapped children. */}
             <Stack.Toolbar.Button
               icon="square.and.arrow.up"
+              hidden={clipMenu}
               onPress={shareFile}
               disabled={saving}
               accessibilityLabel={t('Partager')}
             />
+            <Stack.Toolbar.Menu
+              icon="square.and.arrow.up"
+              hidden={!clipMenu}
+              disabled={saving}
+              accessibilityLabel={t('Partager')}
+            >
+              <Stack.Toolbar.MenuAction icon="film" onPress={shareFile}>
+                {t('Vidéo entière')}
+              </Stack.Toolbar.MenuAction>
+              {CLIPS.map((sec) => (
+                <Stack.Toolbar.MenuAction key={sec} icon="scissors" onPress={() => shareExtract(sec)}>
+                  {clipLabel(sec)}
+                </Stack.Toolbar.MenuAction>
+              ))}
+            </Stack.Toolbar.Menu>
             <Stack.Toolbar.Spacer />
             <Stack.Toolbar.Button
               icon="square.and.arrow.down"
@@ -275,7 +343,11 @@ export default function ViewerScreen() {
           renderItem={({ item, index: i }) => (
             <View style={{ width, flex: 1 }}>
               {item.isVideo && i === index ? (
-                <Video url={item.url} onDuration={(ms) => keepDuration(item.path)({ duration: ms })} />
+                <Video
+                  url={item.url}
+                  onDuration={(ms) => keepDuration(item.path)({ duration: ms })}
+                  onTime={(sec) => (pos.current = sec)}
+                />
               ) : (
                 <Image
                   source={{ uri: item.isVideo ? cachedThumb(item) : item.url }}
@@ -335,7 +407,7 @@ export default function ViewerScreen() {
         {Platform.OS === 'android' && (
           <View style={s.androidBar}>
             <Pressable
-              onPress={shareFile}
+              onPress={chooseShare}
               disabled={saving}
               style={s.androidBtn}
               accessibilityRole="button"

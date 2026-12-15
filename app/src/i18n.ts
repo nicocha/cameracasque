@@ -177,6 +177,10 @@ export const EN: Record<string, string> = {
   'Arrêt de l’enregistrement…': 'Stopping recording…',
   'Prise de la photo…': 'Taking photo…',
   'Action impossible': 'Couldn’t Complete Action',
+  'Vidéo entière': 'Whole Video',
+  'Partager {n} s à partir d’ici': 'Share {n} s From Here',
+  'Partager {n} min à partir d’ici': 'Share {n} min From Here',
+  'Découpage…': 'Cutting…',
   // Galerie filter
   Tout: 'All',
   Vidéos: 'Videos',

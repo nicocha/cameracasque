@@ -3,6 +3,7 @@ import * as MediaLibrary from 'expo-media-library';
 import * as Sharing from 'expo-sharing';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 import type { CamFile } from './camera';
+import CameraTools from '../modules/camera-tools';
 
 // Cameras without a thumbnail endpoint (V4): grab a frame from the video itself, one at a time
 // since each one reads part of the file over the camera's WiFi. Kept for the session once extracted.
@@ -92,6 +93,26 @@ export async function share(name: string, url: string) {
   const f = await download(name, url);
   try {
     await Sharing.shareAsync(f.uri);
+  } finally {
+    f.delete();
+  }
+}
+
+/** False in a build made before the native module: no clip option then. */
+export const canClip = !!CameraTools;
+
+/** Downloads a camera video, cuts `seconds` from `start` (s) without re-encoding (so it starts on the keyframe
+ * before `start`), and opens the share sheet. `onCut` is called once the download is done. */
+export async function shareClip(file: CamFile, start: number, seconds: number, onCut: () => void) {
+  const f = await download(file.name, file.url);
+  try {
+    onCut();
+    const clip = new File(await CameraTools!.trim(f.uri, start, start + seconds));
+    try {
+      await Sharing.shareAsync(clip.uri);
+    } finally {
+      clip.delete();
+    }
   } finally {
     f.delete();
   }
