@@ -1,12 +1,13 @@
-import { createContext, ReactNode, useContext, useEffect, useState, useSyncExternalStore } from 'react';
-import { Platform, PlatformColor, Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { createContext, ReactNode, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Alert, Platform, PlatformColor, Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { router } from 'expo-router';
 import { nativeApplicationVersion, nativeBuildVersion } from 'expo-application';
 import { File, Paths } from 'expo-file-system';
+import * as Haptics from 'expo-haptics';
 import { getLocales } from 'expo-localization';
 import { SymbolView, SymbolViewProps } from 'expo-symbols';
 import TcpSocket from 'react-native-tcp-socket';
-import { batteryLabel, Driver, EVENT, Option, NOTIFY, parseStatus, STATUS, v3 } from './camera';
+import { batteryLabel, Driver, freeLabel, EVENT, Option, NOTIFY, parseStatus, STATUS, v3 } from './camera';
 import { v4 } from './camera4';
 import { getLang, Lang, setLang, subscribe, t } from './i18n';
 
@@ -35,6 +36,18 @@ setLang(saved === 'auto' ? deviceLang() : saved);
 export const useLang = () => useSyncExternalStore(subscribe, getLang);
 
 const HEARTBEAT_MS = 10000;
+const ALMOST_FULL_KB = 1024 ** 2; // 1 GB ≈ 10 min of 1080p
+const FULL_KB = 100 * 1024;
+const WARN_AGAIN_MS = 5 * 60_000; // the camera may repeat its low-battery event
+
+// Alert + haptic, at most once per WARN_AGAIN_MS for the same title.
+const lastWarn: Record<string, number> = {};
+function warn(title: string, message: string) {
+  if (Date.now() - (lastWarn[title] ?? 0) < WARN_AGAIN_MS) return;
+  lastWarn[title] = Date.now();
+  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+  Alert.alert(t(title), message);
+}
 
 type CameraState = {
   online: boolean | null;
@@ -84,6 +97,8 @@ export function CameraProvider({ children }: { children: ReactNode }) {
         const ev = parseStatus(String(data));
         if (ev[EVENT.status] === STATUS.recStarted || ev[EVENT.recTime] !== undefined) setRecording(true);
         if (ev[EVENT.status] === STATUS.recStopped) setRecording(false);
+        if (ev[EVENT.status] === STATUS.batteryLow)
+          warn('Batterie faible', t('Rechargez la caméra : elle va bientôt s’arrêter.'));
         if (ev[EVENT.battery] !== undefined && ev[EVENT.battery] !== -1) setBattery(batteryLabel(ev[EVENT.battery]));
       });
       sock.on('error', () => {});
@@ -122,6 +137,25 @@ export function CameraProvider({ children }: { children: ReactNode }) {
       sock?.destroy();
     };
   }, []);
+
+  // SD card: checked when a recording starts (almost full) and ends (full: likely why it stopped).
+  const wasRecording = useRef(false);
+  useEffect(() => {
+    if (recording === wasRecording.current) return;
+    wasRecording.current = recording;
+    driver.freeSpace?.().then(
+      (kb) => {
+        const msg = () =>
+          t(
+            'Il reste {free} sur la carte. Libérez de la place dans la Galerie ou formatez la carte dans les Réglages.',
+            { free: t(freeLabel(kb)) },
+          );
+        if (!recording && kb < FULL_KB) warn('Carte SD pleine', msg());
+        else if (recording && kb < ALMOST_FULL_KB) warn('Carte SD presque pleine', msg());
+      },
+      () => {},
+    );
+  }, [recording, driver]);
 
   return (
     <Ctx.Provider value={{ online, driver, model, recording, battery, menu, setRecording }}>{children}</Ctx.Provider>

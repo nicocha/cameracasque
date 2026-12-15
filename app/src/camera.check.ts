@@ -4,6 +4,7 @@ import {
   batteryLabel,
   dateRange,
   dedupe,
+  freeLabel,
   parseCamTime,
   parseMenu,
   parseStatus,
@@ -96,6 +97,8 @@ assert.equal(t('4K 30 i/s'), '4K 30 fps');
 assert.equal(t('12 Mpx'), '12 MP');
 assert.equal(t('10 (par défaut)'), '10 (default)');
 assert.equal(t(batteryV4(3600)), '50% (3.60 V)');
+assert.equal(t(freeLabel(12.3 * 1024 ** 2)), '12.3 GB');
+assert.equal(freeLabel(NaN), '—');
 assert.equal(t('Supprimer {n} éléments ?', { n: 3 }), 'Delete 3 items?');
 assert.equal(t('Fluorescent 1'), 'Fluorescent 1'); // no entry: unchanged
 assert.equal(dateRange(d('2026/10/17 09:00:00'), d('2026/10/12 18:00:00'), 'en-GB'), '12 – 17 Oct 2026');

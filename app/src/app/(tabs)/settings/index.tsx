@@ -3,7 +3,7 @@ import { Alert, Modal, Platform, Pressable, StyleSheet, Text as RNText, TextInpu
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import SettingsForm from '../../../components/SettingsForm';
-import { dedupe, Section, Setting, validPassword, validSsid } from '../../../camera';
+import { dedupe, Section, Setting, validPassword, validSsid, freeLabel } from '../../../camera';
 import { t } from '../../../i18n';
 import {
   chooseLanguage,
@@ -118,6 +118,7 @@ export default function SettingsScreen() {
   const c = useColors();
   const [values, setValues] = useState<Record<string, number>>({});
   const [wifi, setWifi] = useState<{ ssid?: string; password?: string }>({});
+  const [free, setFree] = useState<number>();
   const [editing, setEditing] = useState<TextSetting | null>(null); // Android text entry
   const [text, setText] = useState('');
 
@@ -126,7 +127,8 @@ export default function SettingsScreen() {
     return driver
       .values()
       .then(setValues, () => {})
-      .then(() => driver.wifi().then(setWifi, () => {}));
+      .then(() => driver.wifi().then(setWifi, () => {}))
+      .then(() => driver.freeSpace?.().then(setFree, () => {}));
   }, [driver]);
   useFocusEffect(
     useCallback(() => {
@@ -215,6 +217,7 @@ export default function SettingsScreen() {
         camera={driver.label(model)}
         firmware={driver.firmware(model)}
         battery={battery}
+        free={driver.freeSpace && free !== undefined ? freeLabel(free) : undefined}
         actionValues={{ 3003: wifi.ssid, 3004: wifi.password && '••••••••' }}
         onSelect={(it, par) => apply(it, { par })}
         onAction={onAction}

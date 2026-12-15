@@ -11,6 +11,7 @@ export default function SettingsForm({
   camera,
   firmware,
   battery,
+  free,
   actionValues,
   onSelect,
   onAction,
@@ -76,6 +77,11 @@ export default function SettingsForm({
           <LabeledContent label={t('Batterie')}>
             <Text>{t(battery)}</Text>
           </LabeledContent>
+          {free && (
+            <LabeledContent label={t('Espace libre')}>
+              <Text>{t(free)}</Text>
+            </LabeledContent>
+          )}
           <LabeledContent label={t('Version du firmware')}>
             <Text>{firmware}</Text>
           </LabeledContent>

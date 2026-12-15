@@ -170,6 +170,11 @@ export const EN: Record<string, string> = {
   Éteindre: 'Turn Off',
   Informations: 'About',
   Batterie: 'Battery',
+  'Espace libre': 'Free Space',
+  'Carte SD presque pleine': 'SD Card Almost Full',
+  'Il reste {free} sur la carte. Libérez de la place dans la Galerie ou formatez la carte dans les Réglages.':
+    '{free} left on the card. Free up space in Gallery or format the card in Settings.',
+  'Rechargez la caméra : elle va bientôt s’arrêter.': 'Charge the camera: it will stop soon.',
   'Version du firmware': 'Firmware Version',
   'Après modification, redémarrez la caméra puis rejoignez le nouveau réseau.':
     'After a change, restart the camera, then join the new network.',
@@ -236,6 +241,7 @@ export const EN: Record<string, string> = {
   '{x} Mpx': '{x} MP',
   '{x} (par défaut)': '{x} (default)',
   '{p} % ({v} V)': '{p}% ({v} V)', // batteryV4
+  '{x} Go': '{x} GB', // freeLabel
 
   // Help screen
   'D’après le manuel d’utilisation Cambox V3+ (réf. 232023).': 'Based on the Cambox V3+ user manual (ref. 232023).',

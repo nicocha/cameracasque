@@ -111,6 +111,8 @@ export const cam = {
   deleteFile: (path: string) => cmd(4003, { str: path }),
   /** cmd 3019: battery level, 0 (full) … 4 (empty), 5 = charging; same scale as socket event 9019 */
   battery: async () => Number(tags(await get('cmd=3019'), 'Value')[0]),
+  /** cmd 3017: free space on the SD card, in KB (the original app divides by 1024² and shows GB) */
+  freeSpace: async () => Number(tags(await get('cmd=3017'), 'Value')[0]),
   menu: async () => parseMenu(await get('cmd=3031&str=')),
   /** cmd 3029 (standard Novatek, not used by the original app, which read the SSID from Android's WiFi API) */
   wifi: async () => {
@@ -153,6 +155,8 @@ export type Driver = {
   firmware: (model: string[]) => string;
   /** Shown in Informations: the exact model when the camera reports one. */
   label: (model: string[]) => string;
+  /** Free space on the SD card in KB, when the model reports it (V3+ only: no V4 endpoint known). */
+  freeSpace?: () => Promise<number>;
 };
 
 // The camera needs a moment after a mode change before its stream server answers (the original app waits 1 s).
@@ -208,6 +212,7 @@ export const v3: Driver = {
   sections: (model, menu) => settingsFor(model[0]?.includes('675') ?? false, menu),
   firmware: (model) => model[3] ?? model[0] ?? '—',
   label: () => 'Cambox V3+',
+  freeSpace: cam.freeSpace,
 };
 
 // Settings screen, same order/values as SettingsActivity. The "675" firmware exposes more options.
@@ -351,6 +356,10 @@ function staticSettings(is675: boolean): Section[] {
 }
 
 // Same validation as the original app (checkInput01 / checkInput02).
+/** KB → "12,3 Go" (French, like the other driver labels; t() translates it). */
+export const freeLabel = (kb: number) =>
+  Number.isFinite(kb) ? `${(kb / 1024 ** 2).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} Go` : '—';
+
 export const validSsid = (s: string) => /^[A-Za-z0-9_-]{1,25}$/.test(s);
 export const validPassword = (s: string, max = 8) => new RegExp(`^[A-Za-z0-9]{8,${max}}$`).test(s);
 

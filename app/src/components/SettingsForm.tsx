@@ -10,6 +10,8 @@ export type SettingsFormProps = {
   camera: string;
   firmware: string;
   battery: string;
+  /** SD card free space, when the camera reports it */
+  free?: string;
   /** current value shown on action rows (WiFi name, masked password), by cmd */
   actionValues: Record<string, string | undefined>;
   onSelect: (it: Setting, value: number) => void;
@@ -55,6 +57,7 @@ export default function SettingsForm({
   camera,
   firmware,
   battery,
+  free,
   actionValues,
   onSelect,
   onAction,
@@ -101,6 +104,7 @@ export default function SettingsForm({
           </Text>
           <Row title={t('Caméra')} summary={camera} />
           <Row title={t('Batterie')} summary={t(battery)} />
+          {free && <Row title={t('Espace libre')} summary={t(free)} />}
           <Row title={t('Version du firmware')} summary={firmware} />
         </View>
       </ScrollView>
