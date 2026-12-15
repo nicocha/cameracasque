@@ -17,12 +17,20 @@ import { setStatusBarStyle } from 'expo-status-bar';
 import { SymbolView } from 'expo-symbols';
 import * as Haptics from 'expo-haptics';
 import { CamFile, dateRange, formatCamTime as formatDate, parseCamTime } from '../../../camera';
-import { setBrowsing, DENIED_MSG, photosAllowed, saveToPhotos, share, videoThumb } from '../../../media';
+import { setBrowsing, DENIED_MSG, isImported, photosAllowed, saveToPhotos, share, videoThumb } from '../../../media';
 import { locale, t } from '../../../i18n';
 import { errMsg, NotConnected, sideBarWidth, Unavailable, useCamera, useColors, useLang } from '../../../shared';
 
 // Singular and plural keys of i18n.ts, e.g. "{n} élément enregistré…" / "{n} éléments enregistrés…".
 const plural = (n: number, one: string, many: string) => t(n > 1 ? many : one, { n });
+
+const FILTERS = [
+  { key: 'all', label: 'Tout', test: () => true },
+  { key: 'video', label: 'Vidéos', test: (f: CamFile) => f.isVideo },
+  { key: 'photo', label: 'Photos', test: (f: CamFile) => !f.isVideo },
+  { key: 'new', label: 'Non importés', test: (f: CamFile) => !isImported(f) },
+] as const;
+type Filter = (typeof FILTERS)[number];
 
 // Like Photos: oldest first, opens scrolled to the newest, title = period of the visible items.
 export default function GalleryScreen() {
@@ -39,14 +47,15 @@ export default function GalleryScreen() {
   const [range, setRange] = useState<string | null>(null);
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [filter, setFilter] = useState<Filter>(FILTERS[0]);
   // Progress or result of a batch action, shown as the title (in-UI feedback rather than alerts).
   const [status, setStatus] = useState<string | null>(null);
   const busy = status !== null && status.endsWith('…');
   const router = useRouter();
 
   const open = (f: CamFile) => {
-    setBrowsing(files ?? []);
-    router.push({ pathname: '/view', params: { index: String((files ?? []).indexOf(f)) } });
+    setBrowsing(shown);
+    router.push({ pathname: '/view', params: { index: String(shown.indexOf(f)) } });
   };
 
   // Takes a while: on a V4 it first takes the camera out of preview mode (~7 s). The pull-to-refresh spinner
@@ -87,6 +96,8 @@ export default function GalleryScreen() {
     if (times.length) setRange(dateRange(times[0], times[times.length - 1], locale()));
   }, []);
 
+  const shown = (files ?? []).filter(filter.test);
+
   const exitSelection = () => {
     setSelecting(false);
     setSelected(new Set());
@@ -100,7 +111,17 @@ export default function GalleryScreen() {
     });
   };
 
-  const chosen = () => (files ?? []).filter((f) => selected.has(f.path));
+  const chosen = () => shown.filter((f) => selected.has(f.path));
+  const allSelected = shown.length > 0 && shown.every((f) => selected.has(f.path));
+  const toggleAll = () => {
+    Haptics.selectionAsync();
+    setSelected(new Set(allSelected ? [] : shown.map((f) => f.path)));
+  };
+  const chooseFilter = (f: Filter) => {
+    Haptics.selectionAsync();
+    setFilter(f);
+    setSelected(new Set()); // nothing hidden stays selected
+  };
   const flash = (msg: string) => {
     setStatus(msg);
     setTimeout(() => setStatus(null), 2500);
@@ -113,7 +134,7 @@ export default function GalleryScreen() {
     let failed = 0;
     for (const [i, f] of items.entries()) {
       setStatus(t('Enregistrement {i} sur {n}…', { i: i + 1, n: items.length }));
-      await saveToPhotos(f.name, f.url).catch(() => failed++);
+      await saveToPhotos(f).catch(() => failed++);
     }
     exitSelection();
     if (failed) {
@@ -232,7 +253,21 @@ export default function GalleryScreen() {
           ...(Platform.OS === 'android' && {
             headerLeft: selecting
               ? () => (
-                  <HeaderIcon name="close" label={t('Quitter la sélection')} onPress={exitSelection} color={c.label} />
+                  <View style={s.headerIcons}>
+                    <HeaderIcon
+                      name="close"
+                      label={t('Quitter la sélection')}
+                      onPress={exitSelection}
+                      color={c.label}
+                    />
+                    <HeaderIcon
+                      name={allSelected ? 'deselect' : 'select_all'}
+                      label={t(allSelected ? 'Tout désélectionner' : 'Tout sélectionner')}
+                      onPress={toggleAll}
+                      disabled={!shown.length || busy}
+                      color={c.label}
+                    />
+                  </View>
                 )
               : undefined,
             headerRight: () =>
@@ -270,15 +305,27 @@ export default function GalleryScreen() {
                   />
                 </View>
               ) : (
-                <Pressable
-                  onPress={() => setSelecting(true)}
-                  disabled={!files.length}
-                  hitSlop={8}
-                  style={s.headerText}
-                  accessibilityRole="button"
-                >
-                  <Text style={{ color: c.tint, fontSize: 16, fontWeight: '500' }}>{t('Sélectionner')}</Text>
-                </Pressable>
+                <View style={s.headerIcons}>
+                  {/* No menu on Android: each press moves to the next filter, named on the button. */}
+                  <Pressable
+                    onPress={() => chooseFilter(FILTERS[(FILTERS.indexOf(filter) + 1) % FILTERS.length])}
+                    hitSlop={8}
+                    style={s.headerText}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('Filtrer : {filter}', { filter: t(filter.label) })}
+                  >
+                    <Text style={{ color: c.tint, fontSize: 16, fontWeight: '500' }}>{t(filter.label)}</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => setSelecting(true)}
+                    disabled={!shown.length}
+                    hitSlop={8}
+                    style={s.headerText}
+                    accessibilityRole="button"
+                  >
+                    <Text style={{ color: c.tint, fontSize: 16, fontWeight: '500' }}>{t('Sélectionner')}</Text>
+                  </Pressable>
+                </View>
               ),
           }),
         }}
@@ -295,9 +342,25 @@ export default function GalleryScreen() {
               onPress={exitSelection}
               accessibilityLabel={t('Quitter la sélection')}
             />
+            <Stack.Toolbar.Button hidden={!selecting} disabled={!shown.length || busy} onPress={toggleAll}>
+              {t(allSelected ? 'Tout désélectionner' : 'Tout sélectionner')}
+            </Stack.Toolbar.Button>
           </Stack.Toolbar>
           <Stack.Toolbar placement="right">
-            <Stack.Toolbar.Button hidden={selecting} disabled={!files.length} onPress={() => setSelecting(true)}>
+            <Stack.Toolbar.Menu
+              icon={
+                filter === FILTERS[0] ? 'line.3.horizontal.decrease.circle' : 'line.3.horizontal.decrease.circle.fill'
+              }
+              hidden={selecting}
+              accessibilityLabel={t('Filtrer : {filter}', { filter: t(filter.label) })}
+            >
+              {FILTERS.map((f) => (
+                <Stack.Toolbar.MenuAction key={f.key} isOn={f === filter} onPress={() => chooseFilter(f)}>
+                  {t(f.label)}
+                </Stack.Toolbar.MenuAction>
+              ))}
+            </Stack.Toolbar.Menu>
+            <Stack.Toolbar.Button hidden={selecting} disabled={!shown.length} onPress={() => setSelecting(true)}>
               {t('Sélectionner')}
             </Stack.Toolbar.Button>
             <Stack.Toolbar.Button
@@ -331,7 +394,7 @@ export default function GalleryScreen() {
       <FlatList
         style={{ backgroundColor: c.bg }}
         contentInsetAdjustmentBehavior="automatic"
-        data={files}
+        data={shown}
         key={columns}
         numColumns={columns}
         keyExtractor={(f) => f.path}
@@ -344,8 +407,8 @@ export default function GalleryScreen() {
         getItemLayout={(_, index) => ({ length: width / columns, offset: (width / columns) * index, index })}
         // Start near the end only when the grid overflows the screen: a FlatList started at a row
         // it can't scroll to leaves the rows above it blank (seen on Android with 2 rows).
-        initialScrollIndex={startRow(files.length, columns, width, height)}
-        contentContainerStyle={[{ paddingRight: side }, files.length === 0 && { flex: 1 }]}
+        initialScrollIndex={startRow(shown.length, columns, width, height)}
+        contentContainerStyle={[{ paddingRight: side }, shown.length === 0 && { flex: 1 }]}
         ListEmptyComponent={
           <Unavailable
             symbol={{
@@ -353,11 +416,16 @@ export default function GalleryScreen() {
               android: 'photo_library',
             }}
             title={t('Aucun fichier')}
-            message={t('Les vidéos et photos enregistrées sur la carte SD apparaîtront ici.')}
+            message={
+              files.length
+                ? t('Aucun élément ne correspond à ce filtre.')
+                : t('Les vidéos et photos enregistrées sur la carte SD apparaîtront ici.')
+            }
           />
         }
         renderItem={({ item }) => {
           const isSelected = selected.has(item.path);
+          const saved = isImported(item);
           return (
             <Pressable
               style={({ pressed }) => [
@@ -372,9 +440,10 @@ export default function GalleryScreen() {
               }}
               accessibilityRole="imagebutton"
               accessibilityState={selecting ? { selected: isSelected } : undefined}
-              accessibilityLabel={t(item.isVideo ? 'Vidéo, {date}' : 'Photo, {date}', {
-                date: formatDate(item.time, locale()),
-              })}
+              accessibilityLabel={
+                t(item.isVideo ? 'Vidéo, {date}' : 'Photo, {date}', { date: formatDate(item.time, locale()) }) +
+                (saved ? `, ${t('déjà dans Photos')}` : '')
+              }
             >
               <Thumb file={item} background={c.fill} />
               {item.isVideo && (
@@ -384,6 +453,15 @@ export default function GalleryScreen() {
                       ios: 'video.fill',
                       android: 'videocam',
                     }}
+                    size={14}
+                    tintColor="#fff"
+                  />
+                </View>
+              )}
+              {saved && (
+                <View style={s.savedBadge}>
+                  <SymbolView
+                    name={{ ios: 'checkmark.icloud.fill', android: 'download_done' }}
                     size={14}
                     tintColor="#fff"
                   />
@@ -471,4 +549,5 @@ const s = StyleSheet.create({
   videoBadge: { position: 'absolute', left: 6, bottom: 6 },
   selectedTint: { position: 'absolute', top: 1, left: 1, right: 1, bottom: 1, backgroundColor: '#ffffff33' },
   check: { position: 'absolute', right: 6, bottom: 6 },
+  savedBadge: { position: 'absolute', right: 6, top: 6 },
 });

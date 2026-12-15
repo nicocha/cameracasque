@@ -54,11 +54,34 @@ async function download(name: string, url: string) {
   return File.downloadFileAsync(url, dest);
 }
 
+// Files already saved to Photos from this phone, by name + size, marked in the Galerie. Kept across launches.
+// ponytail: grows by one short line per saved file, never pruned; prune against the card's list if it ever matters
+const importedFile = new File(Paths.document, 'imported.json');
+const importKey = (f: CamFile) => `${f.name}|${f.size}`;
+const imported = new Set<string>(
+  (() => {
+    try {
+      return importedFile.exists ? (JSON.parse(importedFile.textSync()) as string[]) : [];
+    } catch {
+      return [];
+    }
+  })(),
+);
+export const isImported = (f: CamFile) => imported.has(importKey(f));
+function markImported(f: CamFile) {
+  imported.add(importKey(f));
+  try {
+    if (!importedFile.exists) importedFile.create();
+    importedFile.writeSync(JSON.stringify([...imported]));
+  } catch {} // not saved: the mark lasts until the app restarts
+}
+
 /** Downloads a camera file and adds it to Photos. Call photosAllowed() first. */
-export async function saveToPhotos(name: string, url: string) {
-  const f = await download(name, url);
+export async function saveToPhotos(file: CamFile) {
+  const f = await download(file.name, file.url);
   try {
     await MediaLibrary.Asset.create(f.uri);
+    markImported(file);
   } finally {
     f.delete();
   }

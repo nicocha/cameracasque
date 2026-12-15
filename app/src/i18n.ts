@@ -171,6 +171,15 @@ export const EN: Record<string, string> = {
   Informations: 'About',
   Batterie: 'Battery',
   'Espace libre': 'Free Space',
+  // Galerie filter
+  Tout: 'All',
+  Vidéos: 'Videos',
+  'Non importés': 'Not Imported',
+  'Filtrer : {filter}': 'Filter: {filter}',
+  'Tout sélectionner': 'Select All',
+  'Tout désélectionner': 'Deselect All',
+  'Aucun élément ne correspond à ce filtre.': 'No items match this filter.',
+  'déjà dans Photos': 'already in Photos',
   'Carte SD presque pleine': 'SD Card Almost Full',
   'Il reste {free} sur la carte. Libérez de la place dans la Galerie ou formatez la carte dans les Réglages.':
     '{free} left on the card. Free up space in Gallery or format the card in Settings.',

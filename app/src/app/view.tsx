@@ -149,7 +149,7 @@ export default function ViewerScreen() {
     setSaving(true);
     setStatus(t('Téléchargement…'));
     try {
-      await saveToPhotos(f.name, f.url);
+      await saveToPhotos(f);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setStatus(t('Enregistré dans Photos'));
     } catch (e) {
