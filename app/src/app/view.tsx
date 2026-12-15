@@ -202,7 +202,10 @@ export default function ViewerScreen() {
     setSaving(true);
     setStatus(t('Téléchargement…'));
     try {
-      await shareClip(f, Math.floor(pos.current), sec, () => setStatus(t('Découpage…')));
+      // Near the end (or ended), start earlier so the clip still lasts `sec`: past the end it would be empty.
+      const total = (durations[f.path] ?? Infinity) / 1000;
+      const start = Math.max(0, Math.floor(Math.min(pos.current, total - sec)));
+      await shareClip(f, start, sec, () => setStatus(t('Découpage…')));
       setStatus(null);
     } catch (e) {
       setStatus(t('Échec du partage : {error}', { error: errMsg(e) }));
