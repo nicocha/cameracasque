@@ -19,6 +19,7 @@ import {
 import { useFocusEffect } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import * as Haptics from 'expo-haptics';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { SymbolView } from 'expo-symbols';
 import { VLCPlayer } from 'react-native-vlc-media-player';
 import { MODE } from '../../camera';
@@ -54,6 +55,15 @@ export default function LiveScreen() {
   const [preparing, setPreparing] = useState(false); // camera switching to preview mode: no recording meanwhile
 
   useFocusEffect(useCallback(() => setStatusBarStyle('light'), []));
+
+  // No auto-lock while framing or recording, on this tab only; the side button still locks.
+  useFocusEffect(
+    useCallback(() => {
+      if (!preview && !recording) return;
+      activateKeepAwakeAsync('live').catch(() => {});
+      return () => void deactivateKeepAwake('live').catch(() => {});
+    }, [preview, recording]),
+  );
 
   const startPreview = () => {
     setPlaying(false);
