@@ -24,23 +24,30 @@ Votre caméra Cambox reprend du service.
 
 Le fabricant a fermé et son application a disparu des stores. Caméra Casque la remplace : une application gratuite, sans publicité et open source pour piloter votre caméra casque Cambox V3+ ou Cambox V4 depuis votre téléphone.
 
-À cheval, à moto, à vélo ou en voiture, fixez la caméra sur votre casque, connectez le téléphone à son WiFi et retrouvez toutes ses fonctions.
+À cheval, à moto, à vélo ou en voiture, fixez la caméra sur votre casque, rejoignez son WiFi d'un geste depuis l'app et retrouvez toutes ses fonctions.
 
 APERÇU EN DIRECT
 • Cadrez votre plan avant de partir : l'image de la caméra s'affiche en direct.
 • Démarrez et arrêtez l'enregistrement d'un seul geste.
 • Prenez une photo (Cambox V3+).
+• L'écran reste allumé pendant l'aperçu et l'enregistrement.
 
 GALERIE
 • Les vidéos et photos de la carte microSD, classées par date, comme dans votre galerie.
 • Lecture directe depuis la caméra, sans rien copier.
+• Filtrez les vidéos, les photos ou les fichiers pas encore importés ; ceux déjà enregistrés sont signalés.
+• Partagez un extrait de 30 s ou 1 min à partir du moment voulu, sans envoyer toute la vidéo.
 • Enregistrez dans la galerie du téléphone ou supprimez plusieurs fichiers à la fois, partagez-en un vers l'app de votre choix.
 
 RÉGLAGES
 • Résolution et fréquence d'images, durée des fichiers, exposition, balance des blancs, son, date incrustée.
+• Batterie et espace libre sur la carte (V3+), avec une alerte batterie faible ou carte pleine.
 • Nom et mot de passe du WiFi de la caméra.
 • Formatage de la carte microSD.
 • L'horloge de la caméra se règle automatiquement à la connexion.
+
+ESSAYER SANS CAMÉRA
+Le mode démo simule une caméra, avec ses vidéos, ses photos et ses réglages : découvrez l'app avant de la brancher.
 
 AIDE INTÉGRÉE
 Boutons, voyants, fixation, connexion, recharge et résolution des problèmes : le mode d'emploi est dans l'application, même sans réseau.
@@ -85,9 +92,9 @@ Vidéo YouTube : facultative. Celle de la démonstration pour la revue peut serv
 - **Accès à l'application** : « Tout ou partie des fonctionnalités sont restreintes ». Instructions pour la revue :
 
 ```
-L'application pilote une caméra casque Cambox (V3+ ou V4) par son réseau WiFi local. Sans caméra, elle affiche « Caméra non connectée » et l'aide intégrée (onglet Réglages › Aide) reste consultable. Aucun identifiant n'est nécessaire. Vidéo de démonstration avec une caméra : <lien>
+L'application pilote une caméra casque Cambox (V3+ ou V4) par son réseau WiFi local. Sans caméra, elle affiche « Caméra non connectée » ; touchez « Essayer sans caméra » pour tout essayer avec une caméra simulée. L'aide intégrée (onglet Réglages › Aide) reste consultable. Aucun identifiant n'est nécessaire. Vidéo de démonstration avec une caméra : <lien>
 
-The app controls a Cambox helmet camera (V3+ or V4) over the camera's local WiFi network. The app follows the device language (French or English). Without a camera it shows "Camera Not Connected" ("Caméra non connectée" in French); the built-in help (Settings › Help) remains available. No login is required. Demo video with a camera: <link>
+The app controls a Cambox helmet camera (V3+ or V4) over the camera's local WiFi network. The app follows the device language (French or English). Without a camera it shows "Camera Not Connected" ("Caméra non connectée" in French). To try every feature, tap "Try Without a Camera" ("Essayer sans caméra"): a simulated camera with videos, photos and settings. The built-in help (Settings › Help) remains available. No login is required. Demo video with a camera: <link>
 ```
 
 - **Classification du contenu** (questionnaire IARC) : catégorie « Toutes les autres applications » ; répondre Non à toutes les questions (pas de violence, de contenu sexuel, de jeux d'argent, d'interactions entre utilisateurs, de partage de position, d'achats). Résultat attendu : PEGI 3 / Tout public.
@@ -96,12 +103,22 @@ The app controls a Cambox helmet camera (V3+ or V4) over the camera's local WiFi
   - Collecte ou partage de données des types requis : **Non**.
   - Le formulaire s'arrête là. Le partage d'un fichier vers une autre app, lancé par l'utilisateur, n'est pas un « partage » au sens de Google.
 - **Application gouvernementale** : Non. **Fonctionnalités financières** : Aucune. **Santé** : Aucune.
-- **Autorisations** : la build ne demande que l'accès réseau et l'écriture dans la galerie (Android 9 et moins). Aucune déclaration « photos et vidéos » n'est nécessaire.
+- **Autorisations** : la build ne demande que l'accès réseau, le changement de réseau (pour rejoindre le WiFi de la caméra, autorisation normale sans déclaration) et l'écriture dans la galerie (Android 9 et moins). Aucune déclaration « photos et vidéos » n'est nécessaire.
 
 ## Notes de version 1.0.0
 
 ```
 Première version : aperçu en direct, enregistrement, galerie, réglages et aide pour Cambox V3+ et V4.
+```
+
+## Notes de version 1.1.0
+
+```
+• Rejoignez le WiFi de la caméra depuis l'app (Android 10 et plus).
+• Partagez un extrait de 30 s ou 1 min d'une vidéo.
+• Galerie : filtres, tout sélectionner, fichiers déjà importés signalés.
+• Espace libre sur la carte (V3+), alertes batterie faible et carte pleine, écran toujours allumé.
+• Mode démo pour essayer l'app sans caméra.
 ```
 
 ## Mise en ligne

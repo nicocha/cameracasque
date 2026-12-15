@@ -40,23 +40,31 @@ Bring your Cambox camera back to life.
 
 The manufacturer has closed and its app is gone from the stores. Caméra Casque replaces it: a free, ad-free, open-source app to control your Cambox V3+ or Cambox V4 helmet camera from your iPhone.
 
-Horse riding, motorcycling, cycling or driving: mount the camera on your helmet, join its WiFi from your iPhone and get all its features back.
+Horse riding, motorcycling, cycling or driving: mount the camera on your helmet, join its WiFi in one tap from the app and get all its features back.
 
 LIVE PREVIEW
 • Frame your shot before you set off: the camera's image shows live.
 • Start and stop recording in one tap.
 • Take a photo (Cambox V3+).
+• The screen stays on during preview and recording.
+• Start recording with Siri, the Action button or a shortcut.
 
 GALLERY
 • The videos and photos on the microSD card, sorted by date, just like in Photos.
 • Play them straight from the camera, nothing to copy.
+• Filter videos, photos or files not imported yet; the ones already saved are marked.
+• Share a 30 s or 1 min clip from the moment you choose, without sending the whole video.
 • Save to Photos or delete several files at once, share one to the app of your choice.
 
 SETTINGS
 • Resolution and frame rate, file length, exposure, white balance, sound, date stamp.
+• Battery and free space on the card (V3+), with a low battery or full card alert.
 • Name and password of the camera's WiFi.
 • microSD card formatting.
 • The camera's clock is set automatically when you connect.
+
+TRY IT WITHOUT A CAMERA
+Demo mode simulates a camera, with its videos, photos and settings: explore the app before you plug anything in.
 
 BUILT-IN HELP
 Buttons, lights, mounting, connecting, charging and troubleshooting: the user guide is in the app, even offline.
@@ -105,6 +113,17 @@ Mêmes tailles et même ordre que la fiche française, dans `en/` :
 | iPhone Duo, écran intérieur | pas de version anglaise : App Store Connect reprend les captures françaises |
 
 **En-tête de la page produit** : `en/header-5244x2950.png` et `en/header-3840x1646.png`. **Image des résultats de recherche** : `en/search-5244x2950.png`, `en/search-3840x2560.png` et `en/search-1920x1280.png`. Sans texte, mais avec les écrans en anglais.
+
+**Notes de version 1.1** (What's New)
+
+```
+• Join the camera's WiFi from the app.
+• Start recording with Siri, the Action button or a shortcut (cambox://do/record).
+• Share a 30 s or 1 min clip of a video.
+• Gallery: filters, select all, files already imported are marked.
+• Free space on the card (V3+), low battery and full card alerts, screen kept on.
+• Demo mode to try the app without a camera.
+```
 
 Légendes des captures :
 

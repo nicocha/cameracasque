@@ -27,7 +27,7 @@ Ou dans le cloud avec EAS : `npx eas-cli build -p android --profile preview` (do
 - Parseur : `node src/camera.check.ts`
 - Types : `npx tsc --noEmit`
 - Lint : `npm run lint` (ESLint `eslint-config-expo` + Prettier) ; formater : `npm run format`
-- Sans caméra : `EXPO_PUBLIC_CAM_HOST=127.0.0.1:8099` (V3+) ou `EXPO_PUBLIC_CAM4_HOST=…` (V4) pointe l'app
+- Sans caméra : « Essayer sans caméra » lance le mode démo (`demo.ts`, médias dans `assets/demo/`). Pour tester le protocole, `EXPO_PUBLIC_CAM_HOST=127.0.0.1:8099` (V3+) ou `EXPO_PUBLIC_CAM4_HOST=…` (V4) pointe l'app
   vers un faux serveur.
 
 ## Code
@@ -41,7 +41,9 @@ Tout le code est dans `src/` ; `patches/` corrige `react-native-vlc-media-player
 - `shared.tsx` — état de connexion, couleurs (système sur iOS), messages d'erreur lisibles, marge de la barre latérale
   de l'iPhone Duo (`sideBarWidth`), écran « contenu indisponible »
 - `components/` — formulaire des réglages (SwiftUI sur iOS, React Native ailleurs)
-- `app/` — écrans (expo-router) : pile racine (`_layout.tsx`) avec le visualiseur `view.tsx` en plein écran au-dessus des onglets natifs `(tabs)/` : `index.tsx` Caméra, `gallery/`, `settings/` (dont `help.tsx`)
+- `demo.ts` — caméra simulée du mode démo, en mémoire
+- `../modules/camera-tools/` — module natif local : rejoindre le WiFi de la caméra (`NEHotspotConfiguration` / `WifiNetworkSpecifier`, Android 10+) et découper un extrait sans réencodage (`AVAssetExportSession` / `MediaMuxer`)
+- `app/` — écrans (expo-router) : pile racine (`_layout.tsx`) avec le visualiseur `view.tsx` en plein écran au-dessus des onglets natifs `(tabs)/` : `index.tsx` Caméra, `gallery/`, `settings/` (dont `help.tsx`), et `do/[action].tsx` pour les liens `cambox://do/record|stop|photo`
 
 VLC ne sert qu'à l'aperçu en direct (MJPEG, RTSP). La visionneuse utilise expo-video : la vue OpenGL de VLC
 bloquait l'affichage quand l'iPhone Duo change d'écran. Au pliage, `view.tsx` recrée la vue du lecteur et reprend

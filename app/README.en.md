@@ -27,7 +27,7 @@ Or in the cloud with EAS: `npx eas-cli build -p android --profile preview` (prod
 - Parser: `node src/camera.check.ts`
 - Types: `npx tsc --noEmit`
 - Lint: `npm run lint` (ESLint `eslint-config-expo` + Prettier); format: `npm run format`
-- Without a camera: `EXPO_PUBLIC_CAM_HOST=127.0.0.1:8099` (V3+) or `EXPO_PUBLIC_CAM4_HOST=…` (V4) points the app
+- Without a camera: "Try Without a Camera" starts demo mode (`demo.ts`, media in `assets/demo/`). To test the protocol, `EXPO_PUBLIC_CAM_HOST=127.0.0.1:8099` (V3+) or `EXPO_PUBLIC_CAM4_HOST=…` (V4) points the app
   to a fake server.
 
 ## Code
@@ -41,7 +41,9 @@ All the code is in `src/`; `patches/` fixes `react-native-vlc-media-player` (Mob
 - `shared.tsx` — connection state, colors (system colors on iOS), readable error messages, iPhone Duo side bar
   margin (`sideBarWidth`), "content unavailable" screen
 - `components/` — settings form (SwiftUI on iOS, React Native elsewhere)
-- `app/` — screens (expo-router): root stack (`_layout.tsx`) with the full-screen viewer `view.tsx` above the native tabs `(tabs)/`: `index.tsx` Camera, `gallery/`, `settings/` (including `help.tsx`)
+- `demo.ts` — the demo mode's simulated camera, in memory
+- `../modules/camera-tools/` — local native module: join the camera's WiFi (`NEHotspotConfiguration` / `WifiNetworkSpecifier`, Android 10+) and cut a clip without re-encoding (`AVAssetExportSession` / `MediaMuxer`)
+- `app/` — screens (expo-router): root stack (`_layout.tsx`) with the full-screen viewer `view.tsx` above the native tabs `(tabs)/`: `index.tsx` Camera, `gallery/`, `settings/` (including `help.tsx`), and `do/[action].tsx` for the `cambox://do/record|stop|photo` links
 
 VLC is only used for the live preview (MJPEG, RTSP). The viewer uses expo-video: VLC's OpenGL view
 froze the display when the iPhone Duo switches screens. On fold, `view.tsx` recreates the player view and resumes

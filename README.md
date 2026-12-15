@@ -32,8 +32,10 @@ sports équestres, sports mécaniques, karting, vélo, ski.
 ## Fonctions
 
 - Aperçu en direct pour cadrer (désactivé au lancement, bouton œil sur l’image), enregistrement vidéo et photo à distance
-- Galerie de la carte SD façon Photos : lecture, balayage entre les éléments, enregistrer dans Photos, partager, supprimer (sélection multiple)
-- Tous les réglages de la caméra (résolution, durée des fichiers, WDR, exposition, WiFi…), batterie et firmware
+- Galerie de la carte SD façon Photos : lecture, balayage entre les éléments, enregistrer dans Photos, partager, supprimer (sélection multiple) ; filtres, fichiers déjà importés signalés, extrait de 30 s ou 1 min à partager
+- Tous les réglages de la caméra (résolution, durée des fichiers, WDR, exposition, WiFi…), batterie, espace libre (V3+) et firmware ; alertes batterie faible et carte pleine
+- Rejoindre le WiFi de la caméra depuis l'app ; liens `cambox://do/record`, `stop` et `photo` pour Raccourcis, Siri et le bouton Action
+- Mode démo : une caméra simulée pour essayer l'app sans caméra
 - Modèle détecté automatiquement (V3+ ou V4) ; aide intégrée tirée des manuels V3+, V4 et V4 Pro
 - Mode clair et sombre, VoiceOver, grandes tailles de texte, iPhone Duo (écrans extérieur et intérieur, pliage pendant la lecture)
 - Aucune donnée collectée : l’app ne parle qu’à la caméra, sur son réseau WiFi
@@ -58,12 +60,12 @@ Détails sur [cameracasque.fr](https://cameracasque.fr/#installer).
 ## Utiliser
 
 1. Allumer la caméra, activer son WiFi.
-2. Connecter le téléphone au WiFi de la caméra (SSID `CAMBOX…`).
+2. Connecter le téléphone au WiFi de la caméra (SSID `CAMBOX…`), ou toucher « Rejoindre le WiFi de la caméra » dans l'app.
 3. Ouvrir l’app : « Caméra non connectée » disparaît dès que la caméra répond.
 
 **Android** : ce WiFi n’a pas d’internet, donc Android peut envoyer le trafic par la 4G.
 Si l’app reste « Non connectée », choisissez « Rester connecté » au message d’Android
-ou coupez les données mobiles.
+ou coupez les données mobiles. Rejoindre la caméra depuis l'app (Android 10 et plus) évite ce problème.
 
 ## Structure du dépôt
 

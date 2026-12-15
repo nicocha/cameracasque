@@ -32,8 +32,10 @@ equestrian sports, motorsports, karting, cycling, skiing.
 ## Features
 
 - Live preview for framing (off at launch, eye button on the image), remote video recording and photo capture
-- Photos-style gallery of the SD card: playback, swipe between items, save to Photos, share, delete (multiple selection)
-- All camera settings (resolution, file length, WDR, exposure, WiFi…), battery and firmware
+- Photos-style gallery of the SD card: playback, swipe between items, save to Photos, share, delete (multiple selection); filters, files already imported marked, 30 s or 1 min clip to share
+- All camera settings (resolution, file length, WDR, exposure, WiFi…), battery, free space (V3+) and firmware; low battery and full card alerts
+- Join the camera's WiFi from the app; `cambox://do/record`, `stop` and `photo` links for Shortcuts, Siri and the Action button
+- Demo mode: a simulated camera to try the app without one
 - Model detected automatically (V3+ or V4); built-in help based on the V3+, V4 and V4 Pro manuals
 - Light and dark mode, VoiceOver, large text sizes, iPhone Duo (outer and inner screens, folding during playback)
 - English and French
@@ -59,11 +61,11 @@ Details on [cameracasque.fr](https://cameracasque.fr/en/#installer).
 ## Use
 
 1. Turn on the camera and enable its WiFi.
-2. Connect the phone to the camera's WiFi (SSID `CAMBOX…`).
+2. Connect the phone to the camera's WiFi (SSID `CAMBOX…`), or tap "Join the Camera's WiFi" in the app.
 3. Open the app: "Camera Not Connected" goes away as soon as the camera responds.
 
 **Android**: this WiFi has no internet, so Android may route traffic over mobile data.
-If the app stays "Not connected", choose "Stay connected" when Android asks, or turn off mobile data.
+If the app stays "Not connected", choose "Stay connected" when Android asks, or turn off mobile data. Joining the camera from the app (Android 10 and later) avoids this.
 
 ## Repository layout
 

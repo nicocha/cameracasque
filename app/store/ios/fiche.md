@@ -38,23 +38,31 @@ Votre caméra Cambox reprend du service.
 
 Le fabricant a fermé et son application a disparu des stores. Caméra Casque la remplace : une application gratuite, sans publicité et open source pour piloter votre caméra casque Cambox V3+ ou Cambox V4 depuis votre iPhone.
 
-À cheval, à moto, à vélo ou en voiture, fixez la caméra sur votre casque, connectez l'iPhone à son WiFi et retrouvez toutes ses fonctions.
+À cheval, à moto, à vélo ou en voiture, fixez la caméra sur votre casque, rejoignez son WiFi d'un geste depuis l'app et retrouvez toutes ses fonctions.
 
 APERÇU EN DIRECT
 • Cadrez votre plan avant de partir : l'image de la caméra s'affiche en direct.
 • Démarrez et arrêtez l'enregistrement d'un seul geste.
 • Prenez une photo (Cambox V3+).
+• L'écran reste allumé pendant l'aperçu et l'enregistrement.
+• Lancez l'enregistrement avec Siri, le bouton Action ou un raccourci.
 
 GALERIE
 • Les vidéos et photos de la carte microSD, classées par date, comme dans Photos.
 • Lecture directe depuis la caméra, sans rien copier.
+• Filtrez les vidéos, les photos ou les fichiers pas encore importés ; ceux déjà enregistrés sont signalés.
+• Partagez un extrait de 30 s ou 1 min à partir du moment voulu, sans envoyer toute la vidéo.
 • Enregistrez dans Photos ou supprimez plusieurs fichiers à la fois, partagez-en un vers l'app de votre choix.
 
 RÉGLAGES
 • Résolution et fréquence d'images, durée des fichiers, exposition, balance des blancs, son, date incrustée.
+• Batterie et espace libre sur la carte (V3+), avec une alerte batterie faible ou carte pleine.
 • Nom et mot de passe du WiFi de la caméra.
 • Formatage de la carte microSD.
 • L'horloge de la caméra se règle automatiquement à la connexion.
+
+ESSAYER SANS CAMÉRA
+Le mode démo simule une caméra, avec ses vidéos, ses photos et ses réglages : découvrez l'app avant de la brancher.
 
 AIDE INTÉGRÉE
 Boutons, voyants, fixation, connexion, recharge et résolution des problèmes : le mode d'emploi est dans l'application, même sans réseau.
@@ -85,7 +93,16 @@ cambox,v3+,v4,pro,moto,cheval,vélo,équitation,embarquée,action,wifi,helmet,da
 
 **Copyright** : `2026 <nom du titulaire du compte développeur>`
 
-**Notes de version** : non demandées pour la première version.
+**Notes de version** : non demandées pour la première version. Pour la version 1.1 :
+
+```
+• Rejoignez le WiFi de la caméra depuis l'app.
+• Lancez l'enregistrement avec Siri, le bouton Action ou un raccourci (cambox://do/record).
+• Partagez un extrait de 30 s ou 1 min d'une vidéo.
+• Galerie : filtres, tout sélectionner, fichiers déjà importés signalés.
+• Espace libre sur la carte (V3+), alertes batterie faible et carte pleine, écran toujours allumé.
+• Mode démo pour essayer l'app sans caméra.
+```
 
 ## Captures d'écran (fichiers de ce dossier)
 
@@ -129,11 +146,11 @@ Les captures d'origine du simulateur (iPhone 18 Pro Max et iPhone Duo, 9:41) son
 ```
 Caméra Casque est l'application compagnon d'un accessoire : elle pilote une caméra casque Cambox (V3+ ou V4) par le réseau WiFi local que crée la caméra (192.168.1.254 ou 192.168.2.1). Le fabricant a cessé son activité et son application n'est plus disponible.
 
-Sans caméra, l'app affiche « Caméra non connectée ». L'aide intégrée (onglet Réglages › Aide) reste consultable. Aucun identifiant n'est nécessaire.
+Sans caméra, l'app affiche « Caméra non connectée ». Pour tout essayer, touchez « Essayer sans caméra » : une caméra simulée, avec ses vidéos, ses photos et ses réglages, donne accès à toutes les fonctions. L'aide intégrée (onglet Réglages › Aide) reste consultable. Aucun identifiant n'est nécessaire.
 
 Vidéo de démonstration avec une caméra : <lien> (script : `video-revue.md`)
 
-Caméra Casque is the companion app for an accessory: it controls a Cambox helmet camera (V3+ or V4) over the local WiFi network the camera creates. The manufacturer has closed and its app is no longer available. The app follows the device language (French or English). Without a camera it shows "Camera Not Connected" ("Caméra non connectée" in French); the built-in help (Settings › Help) remains available. No login is required. Demo video with a camera: <link>
+Caméra Casque is the companion app for an accessory: it controls a Cambox helmet camera (V3+ or V4) over the local WiFi network the camera creates. The manufacturer has closed and its app is no longer available. The app follows the device language (French or English). Without a camera it shows "Camera Not Connected" ("Caméra non connectée" in French). To try every feature, tap "Try Without a Camera" ("Essayer sans caméra"): a simulated camera with videos, photos and settings. The built-in help (Settings › Help) remains available. No login is required. Demo video with a camera: <link>
 ```
 
 - **Pièce jointe** : l'autorisation de Cambox Vision pour la mention de la marque, si elle est obtenue.
@@ -144,6 +161,7 @@ Aucune question : `ITSAppUsesNonExemptEncryption` est à `false` dans `app.json`
 
 ## Mise en ligne
 
+0. Depuis la 1.1, l'app utilise la capacité **Hotspot Configuration** (rejoindre le WiFi de la caméra). EAS l'active sur l'identifiant `fr.cameracasque.app` au build ; sinon, la cocher dans Certificates, Identifiers & Profiles.
 1. Build : `npx eas-cli build -p ios --profile production` (numéro de build géré par EAS).
 2. Envoi : `npx eas-cli submit -p ios`, qui dépose la build dans App Store Connect.
 3. Tester la build sur TestFlight, puis l'ajouter à la version 1.0 et la soumettre à la revue.
