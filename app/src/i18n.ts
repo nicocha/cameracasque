@@ -171,6 +171,9 @@ export const EN: Record<string, string> = {
   Informations: 'About',
   Batterie: 'Battery',
   'Espace libre': 'Free Space',
+  'Rejoindre le WiFi de la caméra': 'Join the Camera’s WiFi',
+  'Connexion…': 'Connecting…',
+  'Connexion impossible': 'Couldn’t Connect',
   // Galerie filter
   Tout: 'All',
   Vidéos: 'Videos',

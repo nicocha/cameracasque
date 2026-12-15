@@ -7,6 +7,7 @@ import * as Haptics from 'expo-haptics';
 import { getLocales } from 'expo-localization';
 import { SymbolView, SymbolViewProps } from 'expo-symbols';
 import TcpSocket from 'react-native-tcp-socket';
+import CameraTools from '../modules/camera-tools';
 import { batteryLabel, Driver, freeLabel, EVENT, Option, NOTIFY, parseStatus, STATUS, v3 } from './camera';
 import { v4 } from './camera4';
 import { getLang, Lang, setLang, subscribe, t } from './i18n';
@@ -36,6 +37,26 @@ setLang(saved === 'auto' ? deviceLang() : saved);
 export const useLang = () => useSyncExternalStore(subscribe, getLang);
 
 const HEARTBEAT_MS = 10000;
+
+// The camera's WiFi, read from it on each connection, so the app can join it next time. Before the first one, any
+// network named CAMBOX… with the factory password (both models). In the app's own storage: it's only the camera's.
+type Wifi = { ssid: string; password: string };
+const wifiFile = new File(Paths.document, 'camera-wifi.json');
+const DEFAULT_WIFI: Wifi = { ssid: 'CAMBOX', password: '12345678' };
+const knownWifi = (): Wifi | null => {
+  try {
+    return wifiFile.exists ? JSON.parse(wifiFile.textSync()) : null;
+  } catch {
+    return null;
+  }
+};
+const rememberWifi = (w: { ssid?: string; password?: string }) => {
+  if (!w.ssid || !w.password) return;
+  try {
+    if (!wifiFile.exists) wifiFile.create();
+    wifiFile.writeSync(JSON.stringify({ ssid: w.ssid, password: w.password }));
+  } catch {}
+};
 const ALMOST_FULL_KB = 1024 ** 2; // 1 GB ≈ 10 min of 1080p
 const FULL_KB = 100 * 1024;
 const WARN_AGAIN_MS = 5 * 60_000; // the camera may repeat its low-battery event
@@ -57,6 +78,8 @@ type CameraState = {
   battery: string;
   menu: Record<string, Option[]>;
   setRecording: (r: boolean) => void;
+  /** Checks for the camera now instead of at the next heartbeat. */
+  check: () => void;
 };
 
 const Ctx = createContext<CameraState>({
@@ -67,6 +90,7 @@ const Ctx = createContext<CameraState>({
   battery: '—',
   menu: {},
   setRecording: () => {},
+  check: () => {},
 });
 export const useCamera = () => useContext(Ctx);
 
@@ -83,6 +107,7 @@ export function CameraProvider({ children }: { children: ReactNode }) {
   const [recording, setRecording] = useState(false);
   const [battery, setBattery] = useState('—');
   const [menu, setMenu] = useState<Record<string, Option[]>>({});
+  const check = useRef(() => {});
 
   // V3+, like the original app: HTTP heartbeat + a TCP notification socket the camera expects to stay open
   // (without it the camera drops the WiFi client after a while). V4: heartbeat + recording state polled.
@@ -117,6 +142,7 @@ export function CameraProvider({ children }: { children: ReactNode }) {
             setModel(info.model);
             setBattery(info.battery);
             setMenu(info.menu);
+            return d.wifi().then(rememberWifi);
           },
           () => {},
         );
@@ -131,6 +157,7 @@ export function CameraProvider({ children }: { children: ReactNode }) {
       current = d;
     };
     tick();
+    check.current = tick;
     const id = setInterval(tick, HEARTBEAT_MS);
     return () => {
       clearInterval(id);
@@ -158,7 +185,11 @@ export function CameraProvider({ children }: { children: ReactNode }) {
   }, [recording, driver]);
 
   return (
-    <Ctx.Provider value={{ online, driver, model, recording, battery, menu, setRecording }}>{children}</Ctx.Provider>
+    <Ctx.Provider
+      value={{ online, driver, model, recording, battery, menu, setRecording, check: () => check.current() }}
+    >
+      {children}
+    </Ctx.Provider>
   );
 }
 
@@ -220,7 +251,7 @@ export function Unavailable({
   title: string;
   message: string;
   dark?: boolean;
-  action?: { label: string; onPress: () => void };
+  action?: { label: string; onPress: () => void } | { label: string; onPress: () => void }[];
   footer?: string;
 }) {
   const system = useColors();
@@ -233,17 +264,34 @@ export function Unavailable({
         <Text style={[s.title, { color: c.label }]}>{title}</Text>
         <Text style={[s.message, { color: c.secondary }]}>{message}</Text>
       </View>
-      {action && (
-        <Pressable onPress={action.onPress} hitSlop={8} style={s.action} accessibilityRole="button">
-          <Text style={[s.message, { color: c.tint }]}>{action.label}</Text>
+      {[action ?? []].flat().map((a) => (
+        <Pressable key={a.label} onPress={a.onPress} hitSlop={8} style={s.action} accessibilityRole="button">
+          <Text style={[s.message, { color: c.tint }]}>{a.label}</Text>
         </Pressable>
-      )}
+      ))}
       {footer && <Text style={[s.footer, { color: c.secondary }]}>{footer}</Text>}
     </View>
   );
 }
 
 export function NotConnected({ dark }: { dark?: boolean }) {
+  const { check } = useCamera();
+  const [joining, setJoining] = useState(false);
+  const join = async () => {
+    const w = knownWifi();
+    setJoining(true);
+    try {
+      await CameraTools!.join(w?.ssid ?? DEFAULT_WIFI.ssid, !w, w?.password ?? DEFAULT_WIFI.password);
+      check();
+    } catch {
+      Alert.alert(
+        t('Connexion impossible'),
+        t('Rejoignez le réseau WiFi de la caméra dans les Réglages du téléphone.'),
+      );
+    } finally {
+      setJoining(false);
+    }
+  };
   return (
     <Unavailable
       dark={dark}
@@ -253,7 +301,12 @@ export function NotConnected({ dark }: { dark?: boolean }) {
         t('Rejoignez le réseau WiFi de la caméra dans les Réglages du téléphone.') +
         (Platform.OS === 'android' ? `\n\n${t('Si la connexion échoue, désactivez les données mobiles.')}` : '')
       }
-      action={{ label: t('Comment connecter la caméra'), onPress: () => router.push('/settings/help') }}
+      action={[
+        ...(CameraTools?.canJoin
+          ? [{ label: t(joining ? 'Connexion…' : 'Rejoindre le WiFi de la caméra'), onPress: () => !joining && join() }]
+          : []),
+        { label: t('Comment connecter la caméra'), onPress: () => router.push('/settings/help') },
+      ]}
       footer={appVersion}
     />
   );

@@ -17,7 +17,10 @@
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDisplayName": "Caméra Casque"
       },
-      "appleTeamId": "8RZNYCBVB9"
+      "appleTeamId": "8RZNYCBVB9",
+      "entitlements": {
+        "com.apple.developer.networking.HotspotConfiguration": true
+      }
     },
     "android": {
       "package": "fr.cameracasque.app",

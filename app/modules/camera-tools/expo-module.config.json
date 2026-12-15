@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CameraToolsModule"]
+  },
+  "android": {
+    "modules": ["fr.cameracasque.tools.CameraToolsModule"]
+  }
+}
