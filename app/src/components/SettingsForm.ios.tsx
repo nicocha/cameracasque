@@ -72,7 +72,7 @@ export default function SettingsForm({
         ))}
         <Section title={t('Informations')}>
           <LabeledContent label={t('Caméra')}>
-            <Text>{camera}</Text>
+            <Text>{t(camera)}</Text>
           </LabeledContent>
           <LabeledContent label={t('Batterie')}>
             <Text>{t(battery)}</Text>

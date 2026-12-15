@@ -23,6 +23,7 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { SymbolView } from 'expo-symbols';
 import { VLCPlayer } from 'react-native-vlc-media-player';
 import { MODE } from '../../camera';
+import { demo } from '../../demo';
 import { t } from '../../i18n';
 import { errMsg, NotConnected, useCamera, useLang } from '../../shared';
 
@@ -37,7 +38,7 @@ const fitted = (box: { width: number; height: number } | null, r: number) =>
 
 export default function LiveScreen() {
   useLang();
-  const { online, driver, recording, setRecording } = useCamera();
+  const { online, driver, recording, setRecording, quitDemo } = useCamera();
   const [mode, setMode] = useState<number>(MODE.video); // selected in the UI, not the camera's mode
   const [ready, setReady] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -180,6 +181,14 @@ export default function LiveScreen() {
       <Text style={s.recText}>{mmss}</Text>
     </View>
   );
+  // Demo mode says so above the frame, with its way out (Settings and Gallery look like a real camera's).
+  const topPill =
+    recPill ||
+    (driver === demo && (
+      <Pressable onPress={quitDemo} hitSlop={8} style={s.demoPill} accessibilityRole="button">
+        <Text style={s.demoText}>{t('Mode démo · Quitter')}</Text>
+      </Pressable>
+    ));
   // PHOTO shows the whole frame; VIDÉO crops it to the 16:9 recording frame. VLC ignores resizeMode on iOS,
   // so the player is sized to the stream's own ratio and never stretched. Fitted to the space measured in `box`.
   const viewfinder = (
@@ -299,7 +308,7 @@ export default function LiveScreen() {
       <SafeAreaView style={[s.root, s.row]} edges={['top', 'bottom', 'left', 'right']}>
         <View style={s.viewfinderArea} onLayout={(e) => setBox(e.nativeEvent.layout)}>
           {viewfinder}
-          <View style={s.recOverlay}>{recPill}</View>
+          <View style={s.recOverlay}>{topPill}</View>
         </View>
         <View style={s.side}>{controls}</View>
       </SafeAreaView>
@@ -317,7 +326,7 @@ export default function LiveScreen() {
               <RNHostView onLayout={(e) => setBox(e.nativeEvent.layout)}>
                 <View style={[s.upper, halves && { justifyContent: 'center' }]}>
                   {viewfinder}
-                  <View style={s.recOverlay}>{recPill}</View>
+                  <View style={s.recOverlay}>{topPill}</View>
                 </View>
               </RNHostView>
             </ArrangementView.Primary>
@@ -335,7 +344,7 @@ export default function LiveScreen() {
 
   return (
     <SafeAreaView style={s.root} edges={['top', 'bottom', 'left', 'right']}>
-      <View style={s.topBar}>{recPill}</View>
+      <View style={s.topBar}>{topPill}</View>
       <View style={s.viewfinderArea} onLayout={(e) => setBox(e.nativeEvent.layout)}>
         {viewfinder}
       </View>
@@ -365,6 +374,8 @@ const s = StyleSheet.create({
   },
   previewOn: { backgroundColor: YELLOW },
   recPill: { backgroundColor: '#ff3b30', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
+  demoPill: { backgroundColor: YELLOW, borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4 },
+  demoText: { color: '#000', fontSize: 15, fontWeight: '600' },
   recText: { color: '#fff', fontSize: 17, fontVariant: ['tabular-nums'], fontWeight: '600' },
   viewfinderArea: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   failed: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 4 },

@@ -181,6 +181,10 @@ export const EN: Record<string, string> = {
   'Partager {n} s à partir d’ici': 'Share {n} s From Here',
   'Partager {n} min à partir d’ici': 'Share {n} min From Here',
   'Découpage…': 'Cutting…',
+  'Essayer sans caméra': 'Try Without a Camera',
+  'Préparation de la démo…': 'Preparing the demo…',
+  'Mode démo · Quitter': 'Demo Mode · Quit',
+  Démo: 'Demo',
   // Galerie filter
   Tout: 'All',
   Vidéos: 'Videos',

@@ -10,6 +10,7 @@ import TcpSocket from 'react-native-tcp-socket';
 import CameraTools from '../modules/camera-tools';
 import { batteryLabel, Driver, freeLabel, EVENT, Option, NOTIFY, parseStatus, STATUS, v3 } from './camera';
 import { v4 } from './camera4';
+import { demo, startDemo, stopDemo } from './demo';
 import { getLang, Lang, setLang, subscribe, t } from './i18n';
 
 // Language: the phone's (French if it's set to French, English otherwise) unless chosen in Settings.
@@ -80,6 +81,9 @@ type CameraState = {
   setRecording: (r: boolean) => void;
   /** Checks for the camera now instead of at the next heartbeat. */
   check: () => void;
+  /** Demo mode: a simulated camera, until quit or a real one answers. */
+  tryDemo: () => Promise<void>;
+  quitDemo: () => void;
 };
 
 const Ctx = createContext<CameraState>({
@@ -91,13 +95,16 @@ const Ctx = createContext<CameraState>({
   menu: {},
   setRecording: () => {},
   check: () => {},
+  tryDemo: async () => {},
+  quitDemo: () => {},
 });
 export const useCamera = () => useContext(Ctx);
 
-// The phone is on one camera's WiFi: ask both models, keep the one that answers.
+// The phone is on one camera's WiFi: ask both models, keep the one that answers. A real camera ends the demo.
 const detect = async () => {
   const [a, b] = await Promise.all([v3.heartbeat(), v4.heartbeat()]);
-  return a ? v3 : b ? v4 : null;
+  if (a || b) stopDemo();
+  return a ? v3 : b ? v4 : (await demo.heartbeat()) ? demo : null;
 };
 
 export function CameraProvider({ children }: { children: ReactNode }) {
@@ -133,7 +140,8 @@ export function CameraProvider({ children }: { children: ReactNode }) {
     };
 
     const tick = async () => {
-      const d = current && (await current.heartbeat()) ? current : await detect();
+      // In demo mode, keep looking for a real camera.
+      const d = current && current !== demo && (await current.heartbeat()) ? current : await detect();
       setOnline(!!d);
       if (d && d !== current) {
         setDriver(d);
@@ -186,7 +194,21 @@ export function CameraProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider
-      value={{ online, driver, model, recording, battery, menu, setRecording, check: () => check.current() }}
+      value={{
+        online,
+        driver,
+        model,
+        recording,
+        battery,
+        menu,
+        setRecording,
+        check: () => check.current(),
+        tryDemo: () => startDemo().then(() => check.current()),
+        quitDemo: () => {
+          stopDemo();
+          check.current();
+        },
+      }}
     >
       {children}
     </Ctx.Provider>
@@ -275,8 +297,14 @@ export function Unavailable({
 }
 
 export function NotConnected({ dark }: { dark?: boolean }) {
-  const { check } = useCamera();
+  const { check, tryDemo } = useCamera();
   const [joining, setJoining] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+  const demoNow = () => {
+    if (preparing) return;
+    setPreparing(true);
+    tryDemo().finally(() => setPreparing(false));
+  };
   const join = async () => {
     const w = knownWifi();
     setJoining(true);
@@ -306,6 +334,7 @@ export function NotConnected({ dark }: { dark?: boolean }) {
           ? [{ label: t(joining ? 'Connexion…' : 'Rejoindre le WiFi de la caméra'), onPress: () => !joining && join() }]
           : []),
         { label: t('Comment connecter la caméra'), onPress: () => router.push('/settings/help') },
+        { label: t(preparing ? 'Préparation de la démo…' : 'Essayer sans caméra'), onPress: demoNow },
       ]}
       footer={appVersion}
     />

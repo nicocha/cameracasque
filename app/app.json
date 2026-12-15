@@ -76,7 +76,8 @@
           "supportedLocales": ["fr", "en"]
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-asset"
     ],
     "scheme": "cambox",
     "extra": {

@@ -102,7 +102,7 @@ export default function SettingsForm({
           <Text style={[s.header, { color: c.tint }]} accessibilityRole="header">
             {t('Informations')}
           </Text>
-          <Row title={t('Caméra')} summary={camera} />
+          <Row title={t('Caméra')} summary={t(camera)} />
           <Row title={t('Batterie')} summary={t(battery)} />
           {free && <Row title={t('Espace libre')} summary={t(free)} />}
           <Row title={t('Version du firmware')} summary={firmware} />

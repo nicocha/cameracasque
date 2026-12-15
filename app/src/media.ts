@@ -52,6 +52,10 @@ export const photosAllowed = async () => (await MediaLibrary.requestPermissionsA
 async function download(name: string, url: string) {
   const dest = new File(new Directory(Paths.cache), name);
   if (dest.exists) dest.delete();
+  if (url.startsWith('file:')) {
+    new File(url).copy(dest); // demo media, already on the phone
+    return dest;
+  }
   return File.downloadFileAsync(url, dest);
 }
 
