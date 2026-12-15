@@ -110,10 +110,26 @@
   },
   {
    "@type": "Question",
+   "name": "Can I start recording without touching the phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. In the Shortcuts app, create a shortcut with the “Open URLs” action and the address cambox://do/record (cambox://do/stop to stop, cambox://do/photo for a photo). Run it with Siri, the Action button or by double-tapping the back of the iPhone: the app opens, waits for the camera and starts. Details are in the app’s help."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I try the app without a camera?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. On the “Camera Not Connected” screen, tap “Try Without a Camera”: a demo camera, with its videos, photos and settings, lets you explore everything. The demo stops as soon as a real camera answers."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Does the app collect my data?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. No account, no ads, no analytics. The app only talks to your camera, on the camera’s own WiFi network. It asks for Photos access only when you save a video."
+    "text": "No. No account, no ads, no analytics. The app only talks to your camera, on the camera’s own WiFi network. It asks for Photos access only when you save a video. It keeps the camera’s WiFi name and password on the phone, to reconnect to it."
    }
   },
   {
@@ -239,8 +255,9 @@
             <p>See exactly what the camera films while you adjust its angle, under the visor or on the riding helmet. Start a video or take a photo from the phone, with haptic feedback on every tap.</p>
             <ul class="ticks">
               <li>16:9 frame for video, full image for photos (V3+)</li>
-              <li>Recording timer</li>
+              <li>Recording timer, screen kept awake</li>
               <li>Detects a recording started from the camera’s button</li>
+              <li>Start from Siri, the Action button or a shortcut</li>
             </ul>
           </div>
         </article>
@@ -254,11 +271,11 @@
           </figure>
           <div class="feature__copy">
             <h3>Your videos, just like in Photos.</h3>
-            <p>Browse the SD card in a familiar grid that shows the visible period. Swipe from one video to the next, then save, share or delete: one item or a whole selection.</p>
+            <p>Browse the SD card in a familiar grid that shows the visible period. Swipe from one video to the next, then save, share or delete: one item or a whole selection. To send the moment that matters without the 10&nbsp;minutes around it, share a 30&nbsp;s or 1&nbsp;min clip.</p>
             <ul class="ticks">
-              <li>Save straight to Photos</li>
-              <li>Duration, size and position of each file</li>
-              <li>Multiple selection and bulk delete</li>
+              <li>Save straight to Photos, files already imported marked</li>
+              <li>Filter videos, photos or not imported</li>
+              <li>Multiple selection, select all, bulk delete</li>
             </ul>
           </div>
         </article>
@@ -274,7 +291,8 @@
             <h3>Every setting in its place.</h3>
             <p>Resolution, stabilization, file duration, WDR, exposure, white balance, WiFi name and password. The app recognizes your model, reads the choices it offers and only shows the ones it accepts.</p>
             <ul class="ticks">
-              <li>Battery level and firmware version</li>
+              <li>Battery, free space on the card (V3+) and firmware version</li>
+              <li>Low battery and full card alerts</li>
               <li>Camera clock set automatically</li>
               <li>Card formatting and reset</li>
             </ul>
@@ -389,10 +407,10 @@
           <ol class="connect__steps">
             <li><strong>Turn it on</strong><span>Hold the On/Off button for 3&nbsp;seconds. It vibrates: it is on pause.</span></li>
             <li><strong>Turn on WiFi</strong><span>Short press on the WiFi button. The orange light blinks fast.</span></li>
-            <li><strong>Join its network</strong><span>In the phone’s WiFi settings: <code>CAMBOXV3PLUS</code> (V3+) or <code>CAMBOX</code> (V4), password <code>12345678</code>.</span></li>
+            <li><strong>Join its network</strong><span>Tap “Join the Camera’s WiFi” in the app, or use the phone’s WiFi settings: <code>CAMBOXV3PLUS</code> (V3+) or <code>CAMBOX</code> (V4), password <code>12345678</code>.</span></li>
             <li><strong>Open the app</strong><span>It recognizes your camera model. The preview appears.</span></li>
           </ol>
-          <p class="connect__note">The phone says this network has no internet access? Choose to stay connected. On Android, turn off mobile data if the app doesn’t find the camera. Buttons and lights described here: Cambox V3+; for the V4, see its manual.</p>
+          <p class="connect__note">The phone says this network has no internet access? Choose to stay connected. On Android, join the camera from the app (Android&nbsp;10 or later), or turn off mobile data if the app doesn’t find it. Buttons and lights described here: Cambox V3+; for the V4, see its manual.</p>
         </div>
       </div>
     </section>
@@ -426,8 +444,16 @@
             <p>While it films, the camera keeps its image for the recording. The V3+ then only streams it in RTSP over UDP, a format iOS does not allow without a special Apple permission; the V4 turns its preview off to record. The app therefore shows the preview before and after recording, and a timer during. Frame it, then start.</p>
           </details>
           <details>
+            <summary>Can I start recording without touching the phone?</summary>
+            <p>Yes. In the Shortcuts app, create a shortcut with the “Open URLs” action and the address <code>cambox://do/record</code> (<code>cambox://do/stop</code> to stop, <code>cambox://do/photo</code> for a photo). Run it with Siri, the Action button or by double-tapping the back of the iPhone: the app opens, waits for the camera and starts. Details are in the app’s help.</p>
+          </details>
+          <details>
+            <summary>Can I try the app without a camera?</summary>
+            <p>Yes. On the “Camera Not Connected” screen, tap “Try Without a Camera”: a demo camera, with its videos, photos and settings, lets you explore everything. The demo stops as soon as a real camera answers.</p>
+          </details>
+          <details>
             <summary>Does the app collect my data?</summary>
-            <p>No. No account, no ads, no analytics. The app only talks to your camera, on the camera’s own WiFi network. It asks for Photos access only when you save a video.</p>
+            <p>No. No account, no ads, no analytics. The app only talks to your camera, on the camera’s own WiFi network. It asks for Photos access only when you save a video. It keeps the camera’s WiFi name and password on the phone, to reconnect to it.</p>
           </details>
           <details>
             <summary>Why isn’t the Android app on Google Play yet?</summary>

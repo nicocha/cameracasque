@@ -110,10 +110,26 @@
   },
   {
    "@type": "Question",
+   "name": "Puis-je lancer l’enregistrement sans toucher le téléphone ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Dans l’app Raccourcis, créez un raccourci avec l’action « Ouvrir les URL » et l’adresse cambox://do/record (cambox://do/stop pour arrêter, cambox://do/photo pour une photo). Lancez-le avec Siri, le bouton Action ou en touchant deux fois le dos de l’iPhone : l’app s’ouvre, attend la caméra et démarre. Le détail est dans l’aide de l’app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Puis-je essayer l’app sans caméra ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Sur l’écran « Caméra non connectée », touchez « Essayer sans caméra » : une caméra de démonstration, avec ses vidéos, ses photos et ses réglages, permet de tout parcourir. La démo s’arrête dès qu’une vraie caméra répond."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "L’app collecte-t-elle mes données ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Non. Pas de compte, pas de publicité, pas de statistiques. L’app ne communique qu’avec votre caméra, sur son propre réseau WiFi. Elle demande l’accès à Photos uniquement quand vous enregistrez une vidéo."
+    "text": "Non. Pas de compte, pas de publicité, pas de statistiques. L’app ne communique qu’avec votre caméra, sur son propre réseau WiFi. Elle demande l’accès à Photos uniquement quand vous enregistrez une vidéo. Elle garde sur le téléphone le nom et le mot de passe du WiFi de la caméra, pour s’y reconnecter."
    }
   },
   {
@@ -239,8 +255,9 @@
             <p>Voyez exactement ce que filme la caméra pendant que vous ajustez son angle, sous la visière ou sur la bombe. Lancez une vidéo ou prenez une photo depuis le téléphone, avec un retour haptique à chaque appui.</p>
             <ul class="ticks">
               <li>Cadre 16:9 en vidéo, image entière en photo (V3+)</li>
-              <li>Chronomètre d’enregistrement</li>
+              <li>Chronomètre d’enregistrement, écran toujours allumé</li>
               <li>Détecte un enregistrement lancé depuis le bouton de la caméra</li>
+              <li>Démarrage par Siri, le bouton Action ou un raccourci</li>
             </ul>
           </div>
         </article>
@@ -254,11 +271,11 @@
           </figure>
           <div class="feature__copy">
             <h3>Vos vidéos, comme dans Photos.</h3>
-            <p>Parcourez la carte SD dans une grille familière qui affiche la période visible. Balayez d’une vidéo à l’autre, puis enregistrez, partagez ou supprimez&nbsp;: un élément ou toute une sélection.</p>
+            <p>Parcourez la carte SD dans une grille familière qui affiche la période visible. Balayez d’une vidéo à l’autre, puis enregistrez, partagez ou supprimez&nbsp;: un élément ou toute une sélection. Pour envoyer le bon moment sans les 10&nbsp;minutes autour, partagez un extrait de 30&nbsp;s ou 1&nbsp;min.</p>
             <ul class="ticks">
-              <li>Enregistrement direct dans Photos</li>
-              <li>Durée, taille et position de chaque fichier</li>
-              <li>Sélection multiple et suppression groupée</li>
+              <li>Enregistrement direct dans Photos, fichiers déjà importés signalés</li>
+              <li>Filtre vidéos, photos ou non importés</li>
+              <li>Sélection multiple, tout sélectionner, suppression groupée</li>
             </ul>
           </div>
         </article>
@@ -274,7 +291,8 @@
             <h3>Chaque réglage, à sa place.</h3>
             <p>Résolution, stabilisation, durée des fichiers, WDR, exposition, balance des blancs, nom et mot de passe du WiFi. L’app reconnaît votre modèle, lit les choix qu’il propose et n’affiche que ceux qu’il accepte.</p>
             <ul class="ticks">
-              <li>Niveau de batterie et version du firmware</li>
+              <li>Batterie, espace libre sur la carte (V3+) et version du firmware</li>
+              <li>Alertes batterie faible et carte pleine</li>
               <li>Heure de la caméra synchronisée automatiquement</li>
               <li>Formatage de la carte et réinitialisation</li>
             </ul>
@@ -389,10 +407,10 @@
           <ol class="connect__steps">
             <li><strong>Allumez-la</strong><span>Maintenez le bouton On/Off 3&nbsp;secondes. Elle vibre&nbsp;: elle est en pause.</span></li>
             <li><strong>Activez le WiFi</strong><span>Appui court sur le bouton WiFi. Le voyant orange clignote vite.</span></li>
-            <li><strong>Rejoignez son réseau</strong><span>Dans les réglages WiFi du téléphone&nbsp;: <code>CAMBOXV3PLUS</code> (V3+) ou <code>CAMBOX</code> (V4), mot de passe <code>12345678</code>.</span></li>
+            <li><strong>Rejoignez son réseau</strong><span>Touchez «&nbsp;Rejoindre le WiFi de la caméra&nbsp;» dans l’app, ou passez par les réglages WiFi du téléphone&nbsp;: <code>CAMBOXV3PLUS</code> (V3+) ou <code>CAMBOX</code> (V4), mot de passe <code>12345678</code>.</span></li>
             <li><strong>Ouvrez l’app</strong><span>Elle reconnaît le modèle de votre caméra. L’aperçu apparaît.</span></li>
           </ol>
-          <p class="connect__note">Le téléphone signale que ce réseau n’a pas accès à Internet&nbsp;? Choisissez de rester connecté. Sur Android, coupez les données mobiles si l’app ne trouve pas la caméra. Boutons et voyants décrits ici&nbsp;: Cambox V3+&nbsp;; pour la V4, voir sa notice.</p>
+          <p class="connect__note">Le téléphone signale que ce réseau n’a pas accès à Internet&nbsp;? Choisissez de rester connecté. Sur Android, rejoignez la caméra depuis l’app (Android&nbsp;10 ou plus récent), ou coupez les données mobiles si l’app ne la trouve pas. Boutons et voyants décrits ici&nbsp;: Cambox V3+&nbsp;; pour la V4, voir sa notice.</p>
         </div>
       </div>
     </section>
@@ -426,8 +444,16 @@
             <p>Pendant qu’elle filme, la caméra réserve son image à l’enregistrement. Sur la V3+, elle ne la diffuse alors qu’en RTSP sur UDP, un format qu’iOS ne laisse pas passer sans autorisation spéciale d’Apple&nbsp;; la V4 coupe son aperçu pour filmer. L’app affiche donc l’aperçu avant et après l’enregistrement, et un chronomètre pendant. Cadrez, puis lancez.</p>
           </details>
           <details>
+            <summary>Puis-je lancer l’enregistrement sans toucher le téléphone&nbsp;?</summary>
+            <p>Oui. Dans l’app Raccourcis, créez un raccourci avec l’action «&nbsp;Ouvrir les URL&nbsp;» et l’adresse <code>cambox://do/record</code> (<code>cambox://do/stop</code> pour arrêter, <code>cambox://do/photo</code> pour une photo). Lancez-le avec Siri, le bouton Action ou en touchant deux fois le dos de l’iPhone&nbsp;: l’app s’ouvre, attend la caméra et démarre. Le détail est dans l’aide de l’app.</p>
+          </details>
+          <details>
+            <summary>Puis-je essayer l’app sans caméra&nbsp;?</summary>
+            <p>Oui. Sur l’écran «&nbsp;Caméra non connectée&nbsp;», touchez «&nbsp;Essayer sans caméra&nbsp;»&nbsp;: une caméra de démonstration, avec ses vidéos, ses photos et ses réglages, permet de tout parcourir. La démo s’arrête dès qu’une vraie caméra répond.</p>
+          </details>
+          <details>
             <summary>L’app collecte-t-elle mes données&nbsp;?</summary>
-            <p>Non. Pas de compte, pas de publicité, pas de statistiques. L’app ne communique qu’avec votre caméra, sur son propre réseau WiFi. Elle demande l’accès à Photos uniquement quand vous enregistrez une vidéo.</p>
+            <p>Non. Pas de compte, pas de publicité, pas de statistiques. L’app ne communique qu’avec votre caméra, sur son propre réseau WiFi. Elle demande l’accès à Photos uniquement quand vous enregistrez une vidéo. Elle garde sur le téléphone le nom et le mot de passe du WiFi de la caméra, pour s’y reconnecter.</p>
           </details>
           <details>
             <summary>Pourquoi l’app Android n’est-elle pas encore sur Google Play&nbsp;?</summary>
