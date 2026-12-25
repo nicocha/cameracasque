@@ -42,3 +42,4 @@ yarn-error.*
 
 # local Expo modules: native build output
 /modules/*/android/build
+/modules/*/android/.gradle
