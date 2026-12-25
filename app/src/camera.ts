@@ -97,9 +97,10 @@ export const batteryLabel = (n: number | null) =>
   n === null || Number.isNaN(n) ? '—' : (['Pleine', 'Bonne', 'Moyenne', 'Faible', 'Vide'][n] ?? 'En charge');
 
 export const cam = {
+  /** Checks the answer itself: on another WiFi, a router or access point can have this address (issue 2). */
   heartbeat: () =>
     get('cmd=3016', 3000).then(
-      () => true,
+      (xml) => Number.isFinite(parseStatus(xml)['3016']),
       () => false,
     ),
   getMode: async () => parseStatus(await get('cmd=3016'))['3016'],

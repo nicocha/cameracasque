@@ -89,6 +89,34 @@ const odd = sectionsV4('cbv4pro', { resolution: '2', framerate: '1' })[0].items[
 assert.ok('options' in odd && odd.options.at(-1)!.label === '720p 120 i/s'); // unknown combo stays selectable
 console.log('ok v4');
 
+// Heartbeats: only a Cambox counts, not whatever else answers HTTP at its address.
+const { cam } = await import('./camera.ts');
+const { v4 } = await import('./camera4.ts');
+const realFetch = globalThis.fetch;
+const answer = (body: string, status = 200) => {
+  globalThis.fetch = async () => new Response(body, { status });
+};
+for (const mode of [0, 1, 2]) {
+  answer(`<?xml version="1.0"?><Function><Cmd>3016</Cmd><Status>${mode}</Status></Function>`);
+  assert.equal(await cam.heartbeat(), true);
+}
+answer('version=1.2.7;model=cbv4pro;');
+assert.equal(await v4.heartbeat(), true);
+const page = '<html><a href="/setup?model=x">Router</a></html>';
+for (const [body, status] of [
+  [page, 200],
+  [page, 401],
+  [page, 404],
+  ['', 200],
+  ['NOK', 200],
+] as const) {
+  answer(body, status);
+  assert.equal(await cam.heartbeat(), false);
+  assert.equal(await v4.heartbeat(), false);
+}
+globalThis.fetch = realFetch;
+console.log('ok heartbeat');
+
 // i18n (i18n.ts): generated labels, and an English entry for every French text the app shows.
 const { t, setLang, EN } = await import('./i18n.ts');
 const { readFileSync, readdirSync } = await import('node:fs');

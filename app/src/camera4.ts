@@ -212,7 +212,7 @@ export const v4: Driver = {
   name: 'Cambox V4',
   heartbeat: () =>
     fetchText('/cgi-bin/model_req_cgi', 3000).then(
-      (t) => t.includes('model='),
+      (t) => 'model' in parseKv(t), // not just any device at this address
       () => false,
     ),
   connect: async () => {
