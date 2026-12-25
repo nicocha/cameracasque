@@ -62,7 +62,7 @@ Details on [cameracasque.fr](https://cameracasque.fr/en/#installer).
 
 1. Turn on the camera and enable its WiFi.
 2. Connect the phone to the camera's WiFi (SSID `CAMBOX…`), or tap "Join the Camera's WiFi" in the app.
-3. Open the app: "Camera Not Connected" goes away as soon as the camera responds.
+3. Open the app: "Camera Not Connected" goes away as soon as the camera responds. Another device at the same address (router, access point) isn't mistaken for a camera.
 
 **Android**: this WiFi has no internet, so Android may route traffic over mobile data.
 If the app stays "Not connected", choose "Stay connected" when Android asks, or turn off mobile data. Joining the camera from the app (Android 10 and later) avoids this.

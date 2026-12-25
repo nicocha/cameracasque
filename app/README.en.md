@@ -63,7 +63,7 @@ playback (pause or error caused by going to the background).
 | 3015           | file list (XML); `<url>?custom=1&cmd=4001` = thumbnail |
 | 4003 str=A:\…  | delete a file                                          |
 | 3005 / 3006    | date / time                                            |
-| 3016           | current mode (also used as heartbeat)                  |
+| 3016           | current mode (also used as heartbeat, checked)         |
 | 3003 / 3004    | WiFi name / password                                   |
 | 3010 / 3011    | format SD / reset                                      |
 

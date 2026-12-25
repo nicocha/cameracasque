@@ -97,6 +97,7 @@ The app is now available in English. It follows your phone's language, and you c
 • Gallery: filters, select all, files already imported are marked.
 • Free space on the card (V3+), low battery and full card alerts, screen kept on.
 • Demo mode to try the app without a camera.
+• Fix: a WiFi router or access point is no longer mistaken for the camera.
 ```
 
 ## Instructions pour la revue (Accès à l'application)

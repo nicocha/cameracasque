@@ -25,7 +25,7 @@ Cambox V3+ & V4 helmet camera
 https://cameracasque.fr/en/privacy.html
 ```
 
-## Version 1.0
+## Version 1.1
 
 **Texte promotionnel** (170 caractères max.)
 
@@ -110,7 +110,7 @@ Mêmes tailles et même ordre que la fiche française, dans `en/` :
 | Dynamic Island (large), 6,9" | `en/6.9/` |
 | Dynamic Island (medium), 6,3" | `en/6.3/` |
 | iPhone Duo, écran extérieur | `en/duo-outer/` |
-| iPhone Duo, écran intérieur | pas de version anglaise : App Store Connect reprend les captures françaises |
+| iPhone Duo, écran intérieur | `en/duo-inner/` |
 
 **En-tête de la page produit** : `en/header-5244x2950.png` et `en/header-3840x1646.png`. **Image des résultats de recherche** : `en/search-5244x2950.png`, `en/search-3840x2560.png` et `en/search-1920x1280.png`. Sans texte, mais avec les écrans en anglais.
 
@@ -123,6 +123,7 @@ Mêmes tailles et même ordre que la fiche française, dans `en/` :
 • Gallery: filters, select all, files already imported are marked.
 • Free space on the card (V3+), low battery and full card alerts, screen kept on.
 • Demo mode to try the app without a camera.
+• Fix: a WiFi router or access point is no longer mistaken for the camera.
 ```
 
 Légendes des captures :

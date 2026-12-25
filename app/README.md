@@ -63,7 +63,7 @@ la lecture (pause ou erreur causée par le passage en arrière-plan).
 | 3015           | liste des fichiers (XML) ; `<url>?custom=1&cmd=4001` = miniature |
 | 4003 str=A:\…  | supprimer un fichier                                             |
 | 3005 / 3006    | date / heure                                                     |
-| 3016           | mode courant (sert aussi de heartbeat)                           |
+| 3016           | mode courant (sert aussi de heartbeat, contenu vérifié)          |
 | 3003 / 3004    | nom / mot de passe WiFi                                          |
 | 3010 / 3011    | formater SD / réinitialiser                                      |
 

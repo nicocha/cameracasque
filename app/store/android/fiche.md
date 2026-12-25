@@ -119,6 +119,7 @@ Première version : aperçu en direct, enregistrement, galerie, réglages et aid
 • Galerie : filtres, tout sélectionner, fichiers déjà importés signalés.
 • Espace libre sur la carte (V3+), alertes batterie faible et carte pleine, écran toujours allumé.
 • Mode démo pour essayer l'app sans caméra.
+• Correction : un point d'accès ou une box WiFi n'est plus pris pour la caméra.
 ```
 
 ## Mise en ligne

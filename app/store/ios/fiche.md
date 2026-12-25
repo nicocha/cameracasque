@@ -23,7 +23,7 @@ Compatible Cambox V3+ et V4
 
 **Classification par âge** : répondre « Aucun » ou « Non » à toutes les questions. Résultat attendu : 4+.
 
-## Version 1.0
+## Version 1.1
 
 **Texte promotionnel** (170 caractères max., modifiable sans nouvelle version)
 
@@ -102,6 +102,7 @@ cambox,v3+,v4,pro,moto,cheval,vélo,équitation,embarquée,action,wifi,helmet,da
 • Galerie : filtres, tout sélectionner, fichiers déjà importés signalés.
 • Espace libre sur la carte (V3+), alertes batterie faible et carte pleine, écran toujours allumé.
 • Mode démo pour essayer l'app sans caméra.
+• Correction : un point d'accès ou une box WiFi n'est plus pris pour la caméra.
 ```
 
 ## Captures d'écran (fichiers de ce dossier)
@@ -164,4 +165,4 @@ Aucune question : `ITSAppUsesNonExemptEncryption` est à `false` dans `app.json`
 0. Depuis la 1.1, l'app utilise la capacité **Hotspot Configuration** (rejoindre le WiFi de la caméra). EAS l'active sur l'identifiant `fr.cameracasque.app` au build ; sinon, la cocher dans Certificates, Identifiers & Profiles.
 1. Build : `npx eas-cli build -p ios --profile production` (numéro de build géré par EAS).
 2. Envoi : `npx eas-cli submit -p ios`, qui dépose la build dans App Store Connect.
-3. Tester la build sur TestFlight, puis l'ajouter à la version 1.0 et la soumettre à la revue.
+3. Tester la build sur TestFlight, puis l'ajouter à la version 1.1 et la soumettre à la revue.

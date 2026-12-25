@@ -26,9 +26,11 @@ const send = (req, res, file, type) => {
   const a = +r[1], b = r[2] ? +r[2] : v.length - 1;
   res.writeHead(206, { 'content-range': `bytes ${a}-${b}/${v.length}`, 'content-length': b - a + 1 }); res.end(v.subarray(a, b + 1));
 };
+let step = '1';
 const MENU = fs.readFileSync(new URL('./menu.xml', import.meta.url), 'utf8');
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x'); const c = u.searchParams.get('cmd');
+  if (u.pathname === '/tour') { step = u.searchParams.get('go') ?? step; return res.end(step); } // screen shown by capture/tour.py
   if (u.pathname.startsWith('/DCIM')) {
     const f = byName(u.pathname); if (!f) { res.statusCode = 404; return res.end(); }
     if (c === '4001') return send(req, res, `thumbs/${f.scene}.jpg`, 'image/jpeg');
@@ -40,6 +42,7 @@ http.createServer((req, res) => {
   if (c === '3031') return x(MENU);
   if (c === '3029') return x(`<LIST><SSID>CAMBOXV3PLUS</SSID><PASSPHRASE>12345678</PASSPHRASE></LIST>`);
   if (c === '3019') return x(`<Function><Cmd>3019</Cmd><Status>0</Status><Value>1</Value></Function>`);
+  if (c === '3017') return x(`<Function><Cmd>3017</Cmd><Status>0</Status><Value>${Math.round(41.6 * 1024 ** 2)}</Value></Function>`); // free space, KB
   if (c === '3012') return x(`<Function><Cmd>3012</Cmd><Status>0</Status><String>675</String><String>CamboxV3+</String><String>V1.26A</String></Function>`);
   if (c === '3015') return x(`<LIST>${files.map((f) => `<ALLFile><File><NAME>${f.n}</NAME><FPATH>A:\\DCIM\\${f.d}\\${f.n}</FPATH><SIZE>${f.size}</SIZE><TIMECODE>1</TIMECODE><TIME>${f.time}</TIME><ATTR>32</ATTR></File></ALLFile>`).join('')}</LIST>`);
   if (c === '3001') st[3016] = Number(u.searchParams.get('par'));

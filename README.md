@@ -38,6 +38,7 @@ sports équestres, sports mécaniques, karting, vélo, ski.
 - Mode démo : une caméra simulée pour essayer l'app sans caméra
 - Modèle détecté automatiquement (V3+ ou V4) ; aide intégrée tirée des manuels V3+, V4 et V4 Pro
 - Mode clair et sombre, VoiceOver, grandes tailles de texte, iPhone Duo (écrans extérieur et intérieur, pliage pendant la lecture)
+- Français et anglais
 - Aucune donnée collectée : l’app ne parle qu’à la caméra, sur son réseau WiFi
 
 ## Compatibilité
@@ -61,7 +62,7 @@ Détails sur [cameracasque.fr](https://cameracasque.fr/#installer).
 
 1. Allumer la caméra, activer son WiFi.
 2. Connecter le téléphone au WiFi de la caméra (SSID `CAMBOX…`), ou toucher « Rejoindre le WiFi de la caméra » dans l'app.
-3. Ouvrir l’app : « Caméra non connectée » disparaît dès que la caméra répond.
+3. Ouvrir l’app : « Caméra non connectée » disparaît dès que la caméra répond. Un autre appareil à la même adresse (box, point d'accès) n'est pas pris pour une caméra.
 
 **Android** : ce WiFi n’a pas d’internet, donc Android peut envoyer le trafic par la 4G.
 Si l’app reste « Non connectée », choisissez « Rester connecté » au message d’Android
